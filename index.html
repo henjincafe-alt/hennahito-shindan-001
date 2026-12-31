@@ -4,44 +4,59 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>VRC 変な人診断 | Presented by 変な人CAFE</title>
+
+  <!-- ==================== OGP（X・Discordシェア用サムネイル設定） ==================== -->
+  <!-- ※公開URLやサムネイル画像ファイル名（ogp.png / ogp.jpg）に合わせて書き換えてください -->
+  <meta name="description" content="あなたの『変』は、最高の個性。VRChatでのちょっとしたクセや意外な個性をポジティブに見つける16タイプ診断！アバター写真入りの結果カードも作れます。" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="VRC 変な人診断 | 変な人CAFE" />
+  <meta property="og:title" content="VRC 変な人診断 | あなたの『変』は、最高の個性。" />
+  <meta property="og:description" content="全17問・約2分でわかるVRChat 16タイプ診断！アバター写真＆名前入りの結果カードを作成してシェアしよう。" />
+  <meta property="og:url" content="https://henjincafe-alt.github.io/hennahito-shindan-001/" />
+  <meta property="og:image" content="https://henjincafe-alt.github.io/hennahito-shindan-001/ogp.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="VRC 変な人診断 | あなたの『変』は、最高の個性。" />
+  <meta name="twitter:description" content="全17問・約2分でわかるVRChat 16タイプ診断！アバター写真入りの結果カードも作れます。 #変な人診断 #変な人カフェ" />
+  <meta name="twitter:image" content="https://henjincafe-alt.github.io/hennahito-shindan-001/ogp.png" />
+
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
-  <!-- Google Fonts: 明朝体 (Shippori Mincho) & 英字セリフ体 (Cinzel) -->
+  <!-- Google Fonts: Noto Serif JP & Cinzel -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Shippori+Mincho:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Noto+Serif+JP:wght@400;500;600;700;900&display=swap" rel="stylesheet" />
 
   <script>
     tailwind.config = {
       theme: {
         extend: {
           fontFamily: {
-            serif: ['"Shippori Mincho"', '"Cinzel"', 'serif'],
-            display: ['"Cinzel"', '"Shippori Mincho"', 'serif'],
+            serif: ['"Noto Serif JP"', 'serif'],
+            display: ['"Cinzel"', '"Noto Serif JP"', 'serif'],
           },
           colors: {
             crimson: {
               DEFAULT: '#840511',
-              light: '#a80c1c',
-              dark: '#5e030c',
+              light: '#9e0a18',
+              dark: '#58030b',
             },
             ink: {
-              DEFAULT: '#161415',
+              DEFAULT: '#141213',
               soft: '#2b2427',
             },
-            ivory: {
-              DEFAULT: '#faf6f0',
-              warm: '#f3ece1',
+            paper: {
+              DEFAULT: '#f8f5ef',
+              warm: '#f1ebe0',
             },
-            gold: {
-              light: '#f3dc91',
-              DEFAULT: '#b88a28',
-              dark: '#8c6214',
+            brass: {
+              light: '#dfc583',
+              DEFAULT: '#b08d42',
+              dark: '#856422',
             }
           },
           animation: {
-            'fade-in': 'fadeIn 0.35s ease-out forwards',
-            'slide-up': 'slideUp 0.32s cubic-bezier(0.16, 1, 0.3, 1) forwards',
+            'fade-in': 'fadeIn 0.3s ease-out forwards',
+            'slide-up': 'slideUp 0.28s cubic-bezier(0.16, 1, 0.3, 1) forwards',
           },
           keyframes: {
             fadeIn: {
@@ -49,7 +64,7 @@
               '100%': { opacity: '1' },
             },
             slideUp: {
-              '0%': { opacity: '0', transform: 'translateY(12px)' },
+              '0%': { opacity: '0', transform: 'translateY(10px)' },
               '100%': { opacity: '1', transform: 'translateY(0)' },
             },
           }
@@ -61,215 +76,242 @@
   <style>
     :root {
       --crimson: #840511;
-      --crimson-dark: #5e030c;
-      --ink: #161415;
-      --ivory: #faf6f0;
-      --gold-light: #f3dc91;
-      --gold: #b88a28;
-      --gold-dark: #8c6214;
+      --crimson-dark: #58030b;
+      --ink: #141213;
+      --paper: #f8f5ef;
+      --brass: #b08d42;
+      --brass-light: #dfc583;
     }
 
-    /* 白・アイボリーベースに上品な幾何学ドットと深紅・金のやわらかな光彩 */
+    /* 辞書の紙面・装丁をイメージした落ち着いた明朝組版（字間を狭めて端正に） */
     body {
-      font-family: 'Shippori Mincho', 'Cinzel', serif;
-      background-color: #faf6f0;
-      background-image:
-        radial-gradient(circle at 10% 8%, rgba(132, 5, 17, 0.08) 0%, transparent 36%),
-        radial-gradient(circle at 90% 88%, rgba(184, 138, 40, 0.14) 0%, transparent 40%),
-        radial-gradient(rgba(22, 20, 21, 0.055) 1px, transparent 1px);
-      background-size: 100% 100%, 100% 100%, 24px 24px;
-      background-attachment: fixed;
-      color: #161415;
+      font-family: 'Noto Serif JP', serif;
+      background-color: #f4efe6;
+      color: #141213;
+      letter-spacing: 0.01em;
       -webkit-tap-highlight-color: transparent;
       transition: background-color 0.25s ease;
     }
 
     /* 質問パート表示時の目に優しいクリーム色背景 */
     body.quiz-mode {
-      background-color: #FAF6EE;
-      background-image: radial-gradient(rgba(22, 20, 21, 0.03) 1px, transparent 1px);
-      background-size: 24px 24px;
+      background-color: #faf6ee;
     }
 
-    /* ===== アンティークゴールド金属調フレーム（白カード） ===== */
-    .cafe-card {
+    /* 意味の切れ目で改行させるユーティリティ */
+    .phrase {
+      display: inline-block;
+    }
+    .text-balance-jp {
+      text-wrap: balance;
+    }
+
+    /* ===== 辞書の表紙風クラシカルカード（黒×金×深紅の二重装丁） ===== */
+    .dict-card {
       position: relative;
       background: #ffffff;
-      border: 2.5px solid transparent;
-      background-clip: padding-box;
-      box-shadow:
-        0 14px 34px rgba(22, 20, 21, 0.10),
-        0 3px 10px rgba(132, 5, 17, 0.06);
-    }
-    .cafe-card::before {
-      content: "";
-      position: absolute;
-      inset: -2.5px;
-      z-index: -1;
-      border-radius: inherit;
-      background: linear-gradient(135deg, #f3dc91 0%, #b88a28 28%, #8c6214 52%, #f3dc91 78%, #8c6214 100%);
+      border: 2px solid #141213;
+      box-shadow: 0 10px 28px rgba(20, 18, 19, 0.09), 5px 5px 0px #141213;
     }
 
-    /* 黒×深紅のアクセントカード（変な人CAFE招待セクション） */
-    .cafe-card-dark {
+    /* 内側のクラシカルな金二重罫線フレーム */
+    .dict-inner-frame {
       position: relative;
-      background: linear-gradient(145deg, #161415 0%, #3d060c 58%, #161415 100%);
-      border: 2.5px solid transparent;
-      background-clip: padding-box;
-      box-shadow: 0 16px 36px rgba(22, 20, 21, 0.24);
-      color: #faf6f0;
-    }
-    .cafe-card-dark::before {
-      content: "";
-      position: absolute;
-      inset: -2.5px;
-      z-index: -1;
-      border-radius: inherit;
-      background: linear-gradient(135deg, #f3dc91 0%, #b88a28 28%, #8c6214 52%, #f3dc91 78%, #8c6214 100%);
+      border: 1px solid #b08d42;
+      outline: 1px solid rgba(176, 141, 66, 0.35);
+      outline-offset: 3px;
     }
 
-    /* 内側の繊細な二重枠＋四隅の幾何学コーナーオーナメント */
-    .inner-gold-frame {
-      border: 1px solid rgba(184, 138, 40, 0.55);
-      position: relative;
-    }
-
-    .corner-ornament {
+    /* 四隅の辞書装丁風コーナー飾り */
+    .dict-corner {
       position: absolute;
-      width: 14px;
-      height: 14px;
+      width: 12px;
+      height: 12px;
+      border-color: #840511;
       pointer-events: none;
     }
-    .corner-tl { top: 8px; left: 8px; border-top: 2px solid #b88a28; border-left: 2px solid #b88a28; }
-    .corner-tr { top: 8px; right: 8px; border-top: 2px solid #b88a28; border-right: 2px solid #b88a28; }
-    .corner-bl { bottom: 8px; left: 8px; border-bottom: 2px solid #b88a28; border-left: 2px solid #b88a28; }
-    .corner-br { bottom: 8px; right: 8px; border-bottom: 2px solid #b88a28; border-right: 2px solid #b88a28; }
+    .dict-corner-tl { top: -1px; left: -1px; border-top: 2px solid #840511; border-left: 2px solid #840511; }
+    .dict-corner-tr { top: -1px; right: -1px; border-top: 2px solid #840511; border-right: 2px solid #840511; }
+    .dict-corner-bl { bottom: -1px; left: -1px; border-bottom: 2px solid #840511; border-left: 2px solid #840511; }
+    .dict-corner-br { bottom: -1px; right: -1px; border-bottom: 2px solid #840511; border-right: 2px solid #840511; }
 
-    /* 金属調プライマリボタン（深紅×金縁） */
-    .btn-crimson-metal {
-      background: linear-gradient(135deg, #a60a1a 0%, #840511 55%, #5e030c 100%);
-      color: #fffaf0;
-      border: 2px solid #d6ad52;
-      box-shadow:
-        0 6px 18px rgba(132, 5, 17, 0.28),
-        inset 0 1px 0 rgba(243, 220, 145, 0.45);
-      transition: transform 0.16s ease, box-shadow 0.16s ease, filter 0.16s ease;
+    /* 診断結果のタイプ名を目立たせる重厚な銘板プレート（深紅×金枠×黒影） */
+    .result-type-plaque {
+      position: relative;
+      background-color: #840511;
+      color: #f8f5ef;
+      border: 2px solid #141213;
+      box-shadow: 4px 4px 0px #141213;
+      padding: 6px;
     }
-    .btn-crimson-metal:hover {
-      filter: brightness(1.08);
-      transform: translateY(-2px);
-      box-shadow:
-        0 10px 24px rgba(132, 5, 17, 0.36),
-        0 0 0 2px rgba(184, 138, 40, 0.35),
-        inset 0 1px 0 rgba(243, 220, 145, 0.65);
+    .result-type-plaque-inner {
+      border: 1.5px solid #dfc583;
+      padding: 16px 20px;
+      position: relative;
     }
-    .btn-crimson-metal:active {
-      transform: translateY(0);
+    .result-type-plaque.is-secret {
+      background-color: #141213;
+      color: #dfc583;
+      border-color: #b08d42;
+      box-shadow: 4px 4px 0px #840511;
     }
-
-    /* 金属調ゴールドボタン */
-    .btn-gold-metal {
-      background: linear-gradient(135deg, #f3dc91 0%, #b88a28 45%, #8c6214 78%, #e8c76d 100%);
-      color: #161415;
-      border: 1.5px solid #8c6214;
-      box-shadow:
-        0 5px 15px rgba(140, 98, 20, 0.24),
-        inset 0 1px 1px rgba(255, 255, 255, 0.72);
-      transition: transform 0.16s ease, box-shadow 0.16s ease, filter 0.16s ease;
-    }
-    .btn-gold-metal:hover {
-      filter: brightness(1.05);
-      transform: translateY(-2px);
-      box-shadow: 0 8px 20px rgba(140, 98, 20, 0.34);
+    .result-type-plaque.is-secret .result-type-plaque-inner {
+      border-color: #dfc583;
     }
 
-    /* 黒×金縁ボタン */
-    .btn-ink-metal {
-      background: #161415;
-      color: #f3dc91;
-      border: 1.5px solid #b88a28;
-      box-shadow: 0 4px 12px rgba(22, 20, 21, 0.18);
-      transition: all 0.16s ease;
+    /* 診断結果のタイプ名が徐々に浮かび上がるアニメーション */
+    @keyframes plaqueReveal {
+      0% {
+        opacity: 0;
+        transform: translateY(8px);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0);
+      }
     }
-    .btn-ink-metal:hover {
-      background: #2b2427;
-      border-color: #f3dc91;
-      transform: translateY(-1px);
+    @keyframes charFloatReveal {
+      0% {
+        opacity: 0;
+        filter: blur(7px);
+        transform: translateY(6px) scale(0.96);
+      }
+      100% {
+        opacity: 1;
+        filter: blur(0);
+        transform: translateY(0) scale(1);
+      }
+    }
+    .plaque-animate {
+      animation: plaqueReveal 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    .reveal-char {
+      display: inline-block;
+      opacity: 0;
+      animation: charFloatReveal 0.75s cubic-bezier(0.22, 1, 0.36, 1) forwards;
     }
 
-    /* 金属調テキスト */
-    .text-gold-foil-light {
-      background: linear-gradient(180deg, #fff6d4 0%, #f3dc91 48%, #b88a28 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
+    /* 黒×深紅×金の重厚カード（変な人CAFE招待セクション） */
+    .dict-card-dark {
+      position: relative;
+      background: #141213;
+      border: 2px solid #b08d42;
+      box-shadow: 0 10px 28px rgba(20, 18, 19, 0.18), 5px 5px 0px #840511;
+      color: #f8f5ef;
     }
 
-    /* 装飾ライン */
-    .gold-divider {
-      height: 1.5px;
-      background: linear-gradient(90deg, transparent 0%, #b88a28 20%, #840511 50%, #b88a28 80%, transparent 100%);
+    /* 辞書の帯のような深紅プライマリボタン */
+    .btn-crimson {
+      background-color: #840511;
+      color: #ffffff;
+      border: 1.5px solid #141213;
+      box-shadow: 3px 3px 0px #141213;
+      transition: transform 0.12s ease, box-shadow 0.12s ease, background-color 0.12s ease;
+    }
+    .btn-crimson:hover {
+      background-color: #9e0a18;
+      transform: translate(-1px, -1px);
+      box-shadow: 4px 4px 0px #141213;
+    }
+    .btn-crimson:active {
+      transform: translate(2px, 2px);
+      box-shadow: 1px 1px 0px #141213;
+    }
+
+    /* 落ち着いた真鍮ゴールドボタン */
+    .btn-brass {
+      background-color: #dfc583;
+      color: #141213;
+      border: 1.5px solid #141213;
+      box-shadow: 3px 3px 0px #141213;
+      transition: transform 0.12s ease, box-shadow 0.12s ease, background-color 0.12s ease;
+    }
+    .btn-brass:hover {
+      background-color: #ead398;
+      transform: translate(-1px, -1px);
+      box-shadow: 4px 4px 0px #141213;
+    }
+    .btn-brass:active {
+      transform: translate(2px, 2px);
+      box-shadow: 1px 1px 0px #141213;
+    }
+
+    /* 漆黒ボタン */
+    .btn-ink {
+      background-color: #141213;
+      color: #f8f5ef;
+      border: 1.5px solid #141213;
+      box-shadow: 3px 3px 0px #b08d42;
+      transition: transform 0.12s ease, box-shadow 0.12s ease, background-color 0.12s ease;
+    }
+    .btn-ink:hover {
+      background-color: #292426;
+      transform: translate(-1px, -1px);
+      box-shadow: 4px 4px 0px #b08d42;
+    }
+    .btn-ink:active {
+      transform: translate(2px, 2px);
+      box-shadow: 1px 1px 0px #b08d42;
+    }
+
+    /* 装飾二重ライン */
+    .dict-divider {
+      height: 3px;
+      border-top: 1px solid #b08d42;
+      border-bottom: 1px solid rgba(176, 141, 66, 0.45);
     }
 
     /* 5段階評価丸ボタン */
     .likert-btn {
-      transition: transform 0.16s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.16s ease, background 0.16s ease;
+      transition: transform 0.14s ease, background-color 0.14s ease, color 0.14s ease;
     }
     .likert-btn:hover {
-      transform: scale(1.14);
+      transform: scale(1.08);
     }
     .likert-btn:active {
-      transform: scale(0.94);
+      transform: scale(0.95);
     }
 
-    /* 進捗バー */
-    .bar-crimson-gold {
-      background: linear-gradient(90deg, #840511 0%, #b81222 55%, #d6ad52 100%);
+    /* 5軸バランスゲージ：左優勢（金色）＆右優勢（深紅） */
+    .bar-gold-left {
+      background: linear-gradient(90deg, #a88332 0%, #dfc583 55%, #b8923d 100%);
+    }
+    .bar-crimson-right {
+      background: linear-gradient(90deg, #9e0a18 0%, #840511 100%);
     }
 
-    /* 5軸バランスゲージ：左優勢（メタリックゴールド）＆右優勢（深紅） */
-    .bar-gold-metallic {
-      background: linear-gradient(90deg, #C59B27 0%, #F3D57B 50%, #B8860B 100%);
-      box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.55);
-    }
-    .bar-crimson-metallic {
-      background: linear-gradient(90deg, #B51A2A 0%, #840511 100%);
-      box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.25);
-    }
-
-    /* 質問カード：白背景＋細い金属ゴールドの縁取り */
-    .quiz-card-refined {
+    /* 質問カード：白背景＋クラシカルな黒×真鍮枠 */
+    .quiz-card-classic {
       position: relative;
       background: #ffffff;
-      border: 1.5px solid #C59B27;
-      box-shadow:
-        0 10px 28px rgba(22, 20, 21, 0.06),
-        0 0 0 1px rgba(243, 213, 123, 0.45) inset;
+      border: 1.5px solid #141213;
+      box-shadow: 5px 5px 0px #b08d42;
     }
 
-    /* 折りたたみパネルの三角マーカー調整 */
     details summary::-webkit-details-marker {
       display: none;
     }
   </style>
 </head>
-<body class="min-h-screen flex flex-col selection:bg-[#840511] selection:text-[#f3dc91]">
+<body class="min-h-screen flex flex-col selection:bg-[#840511] selection:text-[#f8f5ef]">
 
-  <!-- ==================== ヘッダー（黒×金×深紅） ==================== -->
-  <header class="sticky top-0 z-30 bg-[#161415]/95 backdrop-blur-md border-b-2 border-[#b88a28] text-[#faf6f0] shadow-md">
-    <div class="max-w-4xl mx-auto px-4 h-16 flex items-center justify-between">
-      <button onclick="showScreen('top')" class="flex items-center gap-3 hover:opacity-90 transition text-left">
+  <!-- ==================== ヘッダー（黒×金×深紅の背表紙風） ==================== -->
+  <header class="sticky top-0 z-30 bg-[#141213] border-b-2 border-[#b08d42] text-[#f8f5ef]">
+    <div class="max-w-4xl mx-auto px-4 h-15 py-2.5 flex items-center justify-between gap-2">
+      <button onclick="showScreen('top')" class="flex items-center gap-2.5 hover:opacity-85 transition text-left">
         <!-- ヘッダー小型「変」アイコン枠（画像差し込み連動） -->
-        <div id="header-brand-icon-slot" class="w-9 h-9 rounded-full overflow-hidden border-2 border-[#f3dc91] bg-[#840511] flex items-center justify-center shrink-0 shadow">
-          <span class="text-[#f3dc91] font-bold text-base leading-none">変</span>
+        <div id="header-brand-icon-slot" class="w-9 h-9 rounded-full overflow-hidden border border-[#dfc583] bg-[#840511] flex items-center justify-center shrink-0">
+          <span class="text-[#f8f5ef] font-bold text-base leading-none">変</span>
         </div>
-        <div>
-          <div class="font-bold tracking-widest text-sm sm:text-base text-gold-foil-light">VRC 変な人診断</div>
-          <div class="font-display text-[10px] tracking-[0.2em] text-[#faf6f0]/70 uppercase">Presented by 変な人CAFE</div>
+        <!-- ヘッダータイトル枠（ロゴ画像差し込み連動） -->
+        <div id="header-title-slot" class="flex flex-col">
+          <div class="font-bold text-sm sm:text-base text-[#f8f5ef] leading-tight">VRC 変な人診断</div>
+          <div class="font-display text-[10px] tracking-[0.12em] text-[#dfc583] uppercase">Presented by 変な人CAFE</div>
         </div>
       </button>
 
       <div class="flex items-center gap-2">
-        <button onclick="showScreen('types')" class="text-xs sm:text-sm font-semibold text-[#f3dc91] hover:text-white px-3.5 py-1.5 rounded-lg border border-[#b88a28]/80 hover:border-[#f3dc91] bg-[#840511]/45 hover:bg-[#840511] transition">
+        <button onclick="showScreen('types')" class="text-xs sm:text-sm font-semibold text-[#f8f5ef] hover:bg-[#840511] px-3 py-1.5 rounded-sm border border-[#b08d42] transition">
           全16タイプ一覧
         </button>
       </div>
@@ -277,127 +319,130 @@
   </header>
 
   <!-- ==================== メインコンテナ ==================== -->
-  <main class="flex-1 w-full max-w-4xl mx-auto px-4 py-7 sm:py-11">
+  <main class="flex-1 w-full max-w-4xl mx-auto px-4 py-7 sm:py-10">
 
-    <!-- ==================== 1. トップ画面 ==================== -->
+    <!-- ==================== 1. トップ画面（辞書の表紙風） ==================== -->
     <section id="screen-top" class="animate-fade-in">
-      <div class="cafe-card rounded-3xl p-2.5 sm:p-4">
-        <div class="inner-gold-frame rounded-2xl px-5 py-8 sm:px-10 sm:py-11 text-center relative overflow-hidden">
+      <div class="dict-card p-3 sm:p-4">
+        <div class="dict-inner-frame px-5 py-8 sm:px-10 sm:py-11 text-center relative">
+          <span class="dict-corner dict-corner-tl"></span>
+          <span class="dict-corner dict-corner-tr"></span>
+          <span class="dict-corner dict-corner-bl"></span>
+          <span class="dict-corner dict-corner-br"></span>
 
-          <!-- 四隅の幾何学コーナーオーナメント -->
-          <span class="corner-ornament corner-tl"></span>
-          <span class="corner-ornament corner-tr"></span>
-          <span class="corner-ornament corner-bl"></span>
-          <span class="corner-ornament corner-br"></span>
+          <!-- 辞書風の上部見出しライン -->
+          <div class="flex items-center justify-center gap-3 mb-6">
+            <span class="h-[1px] w-10 sm:w-16 bg-[#b08d42]"></span>
+            <span class="font-display text-[10px] sm:text-xs font-bold tracking-[0.16em] text-[#856422] uppercase">
+              VRChat Personality Compendium
+            </span>
+            <span class="h-[1px] w-10 sm:w-16 bg-[#b08d42]"></span>
+          </div>
 
-          <!-- 上部：金属調円形フレームの「変」アイコン（画像差し込み対応） -->
+          <!-- 上部：円形金枠の「変」アイコン（画像差し込み対応） -->
           <div class="flex justify-center mb-5">
-            <div class="p-[3px] rounded-full bg-gradient-to-br from-[#f3dc91] via-[#b88a28] to-[#8c6214] shadow-lg">
-              <div id="top-brand-icon-slot" class="w-20 h-20 sm:w-24 sm:h-24 rounded-full overflow-hidden bg-gradient-to-br from-[#840511] via-[#5e030c] to-[#161415] border-2 border-[#161415] flex items-center justify-center">
+            <div class="p-[3px] rounded-full border-2 border-[#b08d42] bg-[#141213] shadow-md">
+              <div id="top-brand-icon-slot" class="w-20 h-20 sm:w-24 sm:h-24 rounded-full overflow-hidden bg-[#840511] flex items-center justify-center">
                 <!-- JSで描画 -->
               </div>
             </div>
           </div>
 
-          <!-- サブタイトルバッジ -->
-          <div class="inline-flex items-center gap-2 px-4 py-1 rounded-full bg-[#161415] border border-[#b88a28] text-[#f3dc91] text-xs font-semibold tracking-[0.18em] mb-5 shadow-sm">
-            <span class="w-1.5 h-1.5 rounded-full bg-[#f3dc91]"></span>
-            <span>VRC 変な人診断</span>
-            <span class="w-1.5 h-1.5 rounded-full bg-[#f3dc91]"></span>
-          </div>
-
           <!-- メインタイトル：【自作『変な人』ロゴ画像枠】＋「診断」 -->
-          <div class="flex flex-wrap items-center justify-center gap-3 sm:gap-4 mb-4">
+          <div class="flex flex-wrap items-center justify-center gap-2.5 sm:gap-3.5 mb-3">
             <div id="title-logo-slot" class="inline-flex items-center justify-center">
               <!-- JSで描画 -->
             </div>
-            <span class="text-3xl sm:text-5xl font-extrabold tracking-widest text-[#840511]">
+            <span class="text-3xl sm:text-5xl font-black text-[#840511] leading-none">
               診断
             </span>
           </div>
 
           <!-- キャッチコピー -->
-          <p class="text-lg sm:text-2xl font-bold text-[#840511] tracking-wider mb-3">
-            あなたの『変』は、最高の個性。
+          <p class="text-base sm:text-xl font-bold text-[#141213] mb-4">
+            <span class="phrase">あなたの『変』は、</span><span class="phrase">最高の個性。</span>
           </p>
 
-          <div class="gold-divider max-w-xs mx-auto my-5"></div>
+          <div class="dict-divider max-w-xs mx-auto my-5"></div>
 
-          <p class="text-sm sm:text-base text-[#2b2427] max-w-xl mx-auto leading-loose mb-6">
-            VRChatでの「ちょっとしたクセ」や「人と違うところ」をポジティブに発見するMBTI風16タイプ診断。<br class="hidden sm:inline" />
-            最後には、あなたのアバター写真と名前が入った<strong class="text-[#840511]">オリジナル結果カード（PNG）</strong>を発行します！
+          <p class="text-sm sm:text-[15px] text-[#2b2427] max-w-xl mx-auto leading-relaxed mb-6 text-balance-jp">
+            <span class="phrase">「自分は普通だけどな…」という人にも潜んでいる、</span><br class="hidden sm:inline" />
+            <span class="phrase">VRChatでのちょっとしたクセや意外な個性を、</span><span class="phrase">ポジティブに見つける16タイプ診断。</span><br />
+            <span class="phrase">診断後には、アバター写真と名前が入った</span><span class="phrase"><strong class="text-[#840511]">結果カード（PNG）</strong>を作成できます。</span>
           </p>
 
-          <!-- スペックバッジ -->
-          <div class="flex flex-wrap items-center justify-center gap-2 sm:gap-3 mb-7">
-            <span class="px-3.5 py-1 rounded-full bg-[#faf6f0] border border-[#b88a28]/70 text-[#161415] text-xs sm:text-sm font-bold">全19問</span>
-            <span class="px-3.5 py-1 rounded-full bg-[#faf6f0] border border-[#b88a28]/70 text-[#161415] text-xs sm:text-sm font-bold">所要時間 約2分</span>
-            <span class="px-3.5 py-1 rounded-full bg-[#840511]/10 border border-[#840511]/35 text-[#840511] text-xs sm:text-sm font-bold">16タイプ × 2ラベル</span>
+          <!-- スペック表記 -->
+          <div class="inline-flex flex-wrap items-center justify-center gap-x-4 gap-y-1.5 px-5 py-2 border-y border-[#141213]/25 bg-[#f8f5ef] text-xs sm:text-sm font-bold text-[#141213] mb-7">
+            <span class="phrase">全17問</span>
+            <span class="text-[#b08d42]">｜</span>
+            <span class="phrase">所要時間 約2分</span>
+            <span class="text-[#b08d42]">｜</span>
+            <span class="phrase text-[#840511]">16タイプ × 2タイプ傾向</span>
           </div>
 
           <!-- 名前入力エリア（最初に聞く） -->
-          <div class="max-w-md mx-auto bg-[#faf6f0] border-2 border-[#b88a28]/70 rounded-2xl p-4 sm:p-5 mb-6 text-left shadow-inner">
-            <label for="top-vrc-name" class="block text-xs sm:text-sm font-bold text-[#161415] tracking-wider mb-2 flex items-center gap-2">
-              <span class="inline-block w-2 h-2 rounded-full bg-[#840511]"></span>
-              <span>あなたのVRCネーム</span>
+          <div class="max-w-md mx-auto bg-[#f8f5ef] border border-[#141213]/30 p-4 sm:p-5 mb-7 text-left">
+            <label for="top-vrc-name" class="block text-xs sm:text-sm font-bold text-[#141213] mb-2">
+              あなたのVRCネーム
             </label>
             <input
               type="text"
               id="top-vrc-name"
               maxlength="20"
               placeholder="VRCネームを入力（任意）"
-              class="w-full px-4 py-3 rounded-xl bg-white border-2 border-[#161415]/20 focus:border-[#840511] focus:outline-none focus:ring-2 focus:ring-[#b88a28]/40 text-[#161415] placeholder-[#161415]/40 text-sm sm:text-base font-bold transition"
+              class="w-full px-3.5 py-2.5 bg-white border border-[#141213]/40 focus:border-[#840511] focus:outline-none text-[#141213] placeholder-[#141213]/35 text-sm sm:text-base font-bold transition"
             />
-            <p class="text-[11px] text-[#2b2427]/70 mt-2">
-              ※未入力のまま開始すると「名無しの変人」になります（結果画面でも編集できます）。
+            <p class="text-[11px] text-[#2b2427]/75 mt-1.5">
+              <span class="phrase">※未入力のまま開始すると「名無しの変人」になります</span><span class="phrase">（結果画面でも編集可能）。</span>
             </p>
           </div>
 
           <!-- メインボタン群 -->
           <div class="flex flex-col sm:flex-row items-center justify-center gap-3.5 mb-8">
-            <button onclick="startQuizFromTop()" class="btn-crimson-metal w-full sm:w-auto px-10 py-3.5 rounded-xl font-bold text-base sm:text-lg tracking-widest flex items-center justify-center gap-2">
+            <button onclick="startQuizFromTop()" class="btn-crimson w-full sm:w-auto px-9 py-3.5 font-bold text-base sm:text-lg flex items-center justify-center gap-2">
               <span>診断をはじめる</span>
-              <span class="text-lg">→</span>
+              <span>→</span>
             </button>
-            <button onclick="showScreen('types')" class="btn-ink-metal w-full sm:w-auto px-6 py-3.5 rounded-xl font-bold text-sm sm:text-base tracking-wider">
+            <button onclick="showScreen('types')" class="btn-ink w-full sm:w-auto px-6 py-3.5 font-bold text-sm sm:text-base">
               全16タイプ一覧を見る
             </button>
           </div>
 
-          <!-- 制作者用：アイコン・ロゴ画像の差し込みテスト（控えめな折りたたみUI） -->
-          <details id="creator-uploader-panel" class="max-w-lg mx-auto text-left bg-[#faf6f0] border border-dashed border-[#b88a28] rounded-2xl overflow-hidden">
+          <!-- 制作者用：アイコン・ロゴ画像の差し込み（ブラウザ保存＆全画面連動） -->
+          <details id="creator-uploader-panel" class="max-w-lg mx-auto text-left bg-[#f8f5ef] border border-dashed border-[#b08d42] overflow-hidden">
             <summary class="cursor-pointer px-4 py-3 text-xs sm:text-sm font-bold text-[#2b2427] hover:text-[#840511] flex items-center justify-between select-none transition">
-              <span>🎨 制作者用：アイコン・ロゴ画像の差し込みテスト</span>
-              <span class="text-[11px] text-[#8c6214] font-semibold">開閉 ▾</span>
+              <span>制作者用：アイコン・タイトル画像の挿入（サイト全体へ反映）</span>
+              <span class="text-[11px] text-[#856422] font-semibold shrink-0 ml-2">開閉 ▾</span>
             </summary>
-            <div class="px-4 pb-4 pt-2 border-t border-[#b88a28]/35 space-y-4">
-              <p class="text-[11px] text-[#2b2427]/80 leading-relaxed">
-                手元の画像を選ぶと、ヘッダー・トップ画面・結果カードPNGにリアルタイム反映されます。本番公開時はコード冒頭の <code class="px-1 py-0.5 bg-white rounded border border-[#b88a28]/40">SITE_CONFIG</code> にパスを記入して固定できます。
+            <div class="px-4 pb-4 pt-2.5 border-t border-[#b08d42]/35 space-y-3.5">
+              <p class="text-[11px] text-[#2b2427]/85 leading-relaxed">
+                ここで画像を挿入すると、このブラウザに保存され、<strong>ヘッダー・トップ画面・結果カードPNG・タブアイコン</strong>すべてに自動で反映されます。<br />
+                ※他の人にも同じ画像を表示して公開する場合は、画像ファイルをGitHubにアップロードし、コード冒頭の <code class="px-1 py-0.5 bg-white border border-[#b08d42]/40">SITE_CONFIG</code> にパスを記入してください。
               </p>
 
-              <!-- 1. 上の「変」アイコン（エンブレム） -->
-              <div class="bg-white rounded-xl p-3 border border-[#b88a28]/40">
-                <div class="text-xs font-bold text-[#161415] mb-2">1. 上の「変」アイコン画像（丸型に自動トリミング）</div>
+              <!-- 1. 上の「変」アイコン -->
+              <div class="bg-white p-3 border border-[#141213]/15">
+                <div class="text-xs font-bold text-[#141213] mb-2">1. 上の「変」アイコン画像（丸型に自動トリミング）</div>
                 <div class="flex flex-wrap items-center gap-2">
-                  <label for="brand-icon-input" class="cursor-pointer inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#840511] hover:bg-[#a80c1c] text-[#f3dc91] text-xs font-bold transition">
+                  <label for="brand-icon-input" class="cursor-pointer inline-flex items-center gap-1.5 px-3 py-1.5 bg-[#840511] hover:bg-[#9e0a18] text-white text-xs font-bold transition">
                     <span>画像を選ぶ</span>
                   </label>
                   <input type="file" id="brand-icon-input" accept="image/*" class="hidden" />
-                  <button id="brand-icon-reset" onclick="resetBrandIcon()" class="hidden px-3 py-1.5 rounded-lg bg-[#161415] hover:bg-[#2b2427] text-[#faf6f0] text-xs font-semibold transition">
+                  <button id="brand-icon-reset" onclick="resetBrandIcon()" class="hidden px-3 py-1.5 bg-[#141213] hover:bg-[#2b2427] text-[#f8f5ef] text-xs font-semibold transition">
                     リセット
                   </button>
                 </div>
               </div>
 
               <!-- 2. タイトル「変な人」ロゴ -->
-              <div class="bg-white rounded-xl p-3 border border-[#b88a28]/40">
-                <div class="text-xs font-bold text-[#161415] mb-2">2. タイトル「変な人」ロゴ画像</div>
+              <div class="bg-white p-3 border border-[#141213]/15">
+                <div class="text-xs font-bold text-[#141213] mb-2">2. タイトル「変な人」ロゴ画像</div>
                 <div class="flex flex-wrap items-center gap-2">
-                  <label for="title-logo-input" class="cursor-pointer inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#840511] hover:bg-[#a80c1c] text-[#f3dc91] text-xs font-bold transition">
+                  <label for="title-logo-input" class="cursor-pointer inline-flex items-center gap-1.5 px-3 py-1.5 bg-[#840511] hover:bg-[#9e0a18] text-white text-xs font-bold transition">
                     <span>画像を選ぶ</span>
                   </label>
                   <input type="file" id="title-logo-input" accept="image/*" class="hidden" />
-                  <button id="title-logo-reset" onclick="resetTitleLogo()" class="hidden px-3 py-1.5 rounded-lg bg-[#161415] hover:bg-[#2b2427] text-[#faf6f0] text-xs font-semibold transition">
+                  <button id="title-logo-reset" onclick="resetTitleLogo()" class="hidden px-3 py-1.5 bg-[#141213] hover:bg-[#2b2427] text-[#f8f5ef] text-xs font-semibold transition">
                     リセット
                   </button>
                 </div>
@@ -409,76 +454,76 @@
       </div>
 
       <!-- 下部クレジット -->
-      <div class="text-center mt-7 text-xs sm:text-sm text-[#2b2427]/80 tracking-widest font-semibold">
+      <div class="text-center mt-6 text-xs sm:text-sm text-[#2b2427]/85 font-semibold">
         Presented by <span class="text-[#840511] font-bold">変な人CAFE</span>
       </div>
     </section>
 
-    <!-- ==================== 2. 診断画面（全19問・1問1画面） ==================== -->
+    <!-- ==================== 2. 診断画面（全17問・1問1画面） ==================== -->
     <section id="screen-quiz" class="hidden animate-fade-in">
-      <div class="max-w-2xl mx-auto bg-[#FDFBF5] border border-[#b88a28]/35 rounded-3xl p-4 sm:p-6 shadow-sm">
+      <div class="max-w-2xl mx-auto">
 
         <!-- 名前表示＆進捗バー -->
-        <div class="mb-5 bg-white border border-[#C59B27]/50 rounded-2xl p-4 shadow-sm">
+        <div class="mb-5 bg-white border border-[#141213]/30 p-4">
           <div class="flex items-center justify-between text-xs sm:text-sm mb-2">
-            <span id="quiz-user-label" class="font-bold text-[#161415] flex items-center gap-2">
-              <span class="w-2 h-2 rounded-full bg-[#840511]"></span>
+            <span id="quiz-user-label" class="font-bold text-[#141213] flex items-center gap-2">
+              <span class="w-1.5 h-1.5 bg-[#840511]"></span>
               <span>名無しの変人 さんの診断</span>
             </span>
-            <span id="quiz-progress-text" class="font-display text-[#840511] font-extrabold tracking-widest">1 / 19</span>
+            <span id="quiz-progress-text" class="font-display text-[#840511] font-bold">1 / 17</span>
           </div>
-          <div class="w-full h-3 bg-[#f3ece1] border border-[#b88a28]/45 rounded-full overflow-hidden p-[1px]">
-            <div id="quiz-progress-bar" class="h-full bar-crimson-gold rounded-full transition-all duration-300" style="width: 5%"></div>
+          <div class="w-full h-2 bg-[#ebe4d7] overflow-hidden">
+            <div id="quiz-progress-bar" class="h-full bg-[#840511] transition-all duration-300" style="width: 6%"></div>
           </div>
         </div>
 
-        <!-- 質問カード（白背景＋細い金属ゴールドの縁取り） -->
-        <div id="quiz-card" class="quiz-card-refined rounded-3xl p-2 sm:p-3">
-          <div class="border border-[#C59B27]/35 rounded-2xl p-6 sm:p-10 text-center min-h-[340px] flex flex-col justify-between relative bg-white">
+        <!-- 質問カード（白背景＋クラシカルな枠線） -->
+        <div id="quiz-card" class="quiz-card-classic p-2.5 sm:p-3">
+          <div class="border border-[#b08d42]/50 p-6 sm:p-9 text-center min-h-[330px] flex flex-col justify-between relative bg-white">
 
-            <div class="my-auto py-3">
-              <div class="inline-flex items-center justify-center px-4 py-1 rounded-full bg-[#161415] text-[#f3dc91] text-xs font-semibold mb-4">
-                <span id="quiz-q-num" class="font-display tracking-widest">Q. 01 / 19</span>
+            <div class="my-auto py-2">
+              <div class="inline-flex items-center justify-center px-3.5 py-1 bg-[#141213] text-[#dfc583] text-xs font-semibold mb-5">
+                <span id="quiz-q-num" class="font-display tracking-[0.12em]">Q. 01 / 17</span>
               </div>
-              <h2 id="quiz-question-text" class="text-lg sm:text-2xl font-bold text-[#161415] leading-relaxed tracking-wide">
+              <h2 id="quiz-question-text" class="text-lg sm:text-[22px] font-bold text-[#141213] leading-relaxed text-balance-jp">
                 質問文がここに表示されます
               </h2>
             </div>
 
-            <!-- 5段階評価（丸ボタンUI） -->
-            <div class="mt-7 pt-6 border-t border-[#b88a28]/40">
+            <!-- 5段階評価（丸ボタンUI・△の背景は白） -->
+            <div class="mt-7 pt-6 border-t border-[#141213]/15">
               <div class="flex items-center justify-between max-w-md mx-auto gap-2 sm:gap-4">
-                <!-- +2: とても当てはまる -->
-                <button onclick="answerQuestion(2)" aria-label="とても当てはまる"
-                  class="likert-btn w-14 h-14 sm:w-16 sm:h-16 rounded-full border-2 border-[#b88a28] bg-[#840511] hover:bg-[#a80c1c] text-[#f3dc91] flex items-center justify-center shadow-md">
+                <!-- +2: そう思う -->
+                <button onclick="answerQuestion(2)" aria-label="そう思う"
+                  class="likert-btn w-14 h-14 sm:w-16 sm:h-16 rounded-full border-2 border-[#141213] bg-[#840511] hover:bg-[#9e0a18] text-white flex items-center justify-center">
                   <span class="text-xl font-bold">◎</span>
                 </button>
-                <!-- +1: やや当てはまる -->
-                <button onclick="answerQuestion(1)" aria-label="やや当てはまる"
-                  class="likert-btn w-11 h-11 sm:w-12 sm:h-12 rounded-full border-2 border-[#840511] bg-white hover:bg-[#840511] text-[#840511] hover:text-[#f3dc91] flex items-center justify-center">
+                <!-- +1: ややそう思う -->
+                <button onclick="answerQuestion(1)" aria-label="ややそう思う"
+                  class="likert-btn w-11 h-11 sm:w-12 sm:h-12 rounded-full border-2 border-[#840511] bg-white hover:bg-[#840511] text-[#840511] hover:text-white flex items-center justify-center">
                   <span class="text-sm font-bold">○</span>
                 </button>
                 <!-- 0: どちらでもない -->
                 <button onclick="answerQuestion(0)" aria-label="どちらでもない"
-                  class="likert-btn w-9 h-9 sm:w-10 sm:h-10 rounded-full border-2 border-[#b88a28] bg-white hover:bg-[#b88a28] text-[#8c6214] hover:text-white flex items-center justify-center">
+                  class="likert-btn w-9 h-9 sm:w-10 sm:h-10 rounded-full border-2 border-[#b08d42] bg-white hover:bg-[#b08d42] text-[#856422] hover:text-white flex items-center justify-center">
                   <span class="text-xs font-bold">・</span>
                 </button>
-                <!-- -1: あまり当てはまらない -->
-                <button onclick="answerQuestion(-1)" aria-label="あまり当てはまらない"
-                  class="likert-btn w-11 h-11 sm:w-12 sm:h-12 rounded-full border-2 border-[#161415] bg-white hover:bg-[#161415] text-[#161415] hover:text-[#f3dc91] flex items-center justify-center">
+                <!-- -1: あまりそう思わない（背景白） -->
+                <button onclick="answerQuestion(-1)" aria-label="あまりそう思わない"
+                  class="likert-btn w-11 h-11 sm:w-12 sm:h-12 rounded-full border-2 border-[#141213] bg-white hover:bg-[#141213] text-[#141213] hover:text-white flex items-center justify-center">
                   <span class="text-sm font-bold">△</span>
                 </button>
-                <!-- -2: 全く当てはまらない -->
-                <button onclick="answerQuestion(-2)" aria-label="全く当てはまらない"
-                  class="likert-btn w-14 h-14 sm:w-16 sm:h-16 rounded-full border-2 border-[#b88a28] bg-[#161415] hover:bg-[#2b2427] text-[#f3dc91] flex items-center justify-center shadow-md">
+                <!-- -2: そう思わない -->
+                <button onclick="answerQuestion(-2)" aria-label="そう思わない"
+                  class="likert-btn w-14 h-14 sm:w-16 sm:h-16 rounded-full border-2 border-[#141213] bg-[#141213] hover:bg-[#2b2427] text-white flex items-center justify-center">
                   <span class="text-lg font-bold">✕</span>
                 </button>
               </div>
 
-              <div class="flex items-center justify-between max-w-md mx-auto mt-3.5 text-xs sm:text-sm font-bold tracking-wider">
+              <div class="flex items-center justify-between max-w-md mx-auto mt-3 text-xs sm:text-sm font-bold">
                 <span class="text-[#840511]">そう思う</span>
-                <span class="text-[#8c6214] text-[11px]">どちらでもない</span>
-                <span class="text-[#161415]">そう思わない</span>
+                <span class="text-[#856422] text-[11px]">どちらでもない</span>
+                <span class="text-[#141213]">そう思わない</span>
               </div>
             </div>
 
@@ -487,11 +532,11 @@
 
         <!-- 戻るボタン -->
         <div class="mt-5 flex items-center justify-between">
-          <button id="btn-prev" onclick="prevQuestion()" class="inline-flex items-center gap-1.5 text-sm font-bold text-[#161415] hover:text-[#840511] px-4 py-2 rounded-xl border border-[#b88a28] bg-white hover:bg-[#faf6f0] shadow-sm transition disabled:opacity-35 disabled:pointer-events-none">
+          <button id="btn-prev" onclick="prevQuestion()" class="inline-flex items-center gap-1.5 text-sm font-bold text-[#141213] hover:text-[#840511] px-4 py-2 border border-[#141213]/40 bg-white hover:bg-[#f8f5ef] transition disabled:opacity-35 disabled:pointer-events-none">
             <span>←</span>
             <span>ひとつ戻る</span>
           </button>
-          <button onclick="showScreen('top')" class="text-xs font-semibold text-[#2b2427]/70 hover:text-[#840511] px-3 py-2 transition">
+          <button onclick="showScreen('top')" class="text-xs font-semibold text-[#2b2427]/75 hover:text-[#840511] px-3 py-2 transition">
             トップへ戻る
           </button>
         </div>
@@ -502,67 +547,106 @@
     <section id="screen-result" class="hidden animate-fade-in space-y-7">
 
       <!-- ファーストビュー：判定サマリー＆Canvas結果カード -->
-      <div class="cafe-card rounded-3xl p-2.5 sm:p-4">
-        <div class="inner-gold-frame rounded-2xl p-4 sm:p-7 relative">
-          <span class="corner-ornament corner-tl"></span>
-          <span class="corner-ornament corner-tr"></span>
-          <span class="corner-ornament corner-bl"></span>
-          <span class="corner-ornament corner-br"></span>
+      <div class="dict-card p-3 sm:p-4">
+        <div class="dict-inner-frame p-4 sm:p-7 relative">
+          <span class="dict-corner dict-corner-tl"></span>
+          <span class="dict-corner dict-corner-tr"></span>
+          <span class="dict-corner dict-corner-bl"></span>
+          <span class="dict-corner dict-corner-br"></span>
 
-          <!-- 判定ヘッドライン -->
-          <div class="text-center mb-5">
-            <div id="res-group-badge" class="inline-flex items-center gap-2 px-4 py-1 rounded-full bg-[#161415] border border-[#b88a28] text-[#f3dc91] text-xs font-bold tracking-wider mb-3">
-              <span class="w-1.5 h-1.5 rounded-full bg-[#f3dc91]"></span>
-              <span>VA系（外見 × 発信）</span>
+          <!-- 右上に小さく英語管理コードを添える -->
+          <div id="res-code-corner" class="text-right font-display text-[11px] font-bold text-[#856422]/80 tracking-[0.08em] mb-1">
+            CODE: IAXL-F
+          </div>
+
+          <!-- 判定ヘッドライン（日本語メイン・枠付き背景色プレートで強調） -->
+          <div class="text-center mb-6">
+            <div class="flex flex-wrap items-center justify-center gap-2 mb-3">
+              <span id="res-group-badge" class="inline-flex items-center px-3.5 py-1 bg-[#141213] text-[#dfc583] text-xs font-bold">
+                【中身 × 発信】トーク＆仕掛け系
+              </span>
+              <span id="res-suffix-badge" class="inline-flex items-center px-3 py-1 bg-[#f8f5ef] border border-[#840511] text-[#840511] text-xs font-bold">
+                フレプラ解放型
+              </span>
             </div>
-            <div class="text-xs sm:text-sm font-bold text-[#2b2427]/80 mb-1">
-              <span id="res-heading-name" class="text-[#840511]">名無しの変人</span> さんの変な人タイプは…
+
+            <div class="text-xs sm:text-sm font-bold text-[#2b2427]/85 mb-3">
+              <span id="res-heading-name" class="text-[#840511]">名無しの変人</span> さんの診断結果
             </div>
-            <div id="res-code-text" class="font-display text-3xl sm:text-4xl font-extrabold text-[#840511] tracking-widest">
-              IAXL-F
+
+            <!-- 目立つ枠付き・背景色付きプレート -->
+            <div id="res-type-plaque" class="result-type-plaque max-w-2xl mx-auto mb-3.5">
+              <div class="result-type-plaque-inner">
+                <h2 id="res-type-name" class="text-2xl sm:text-3xl font-black leading-snug tracking-[0.02em]">
+                  <!-- JSで意味の切れ目付きで描画 -->
+                </h2>
+              </div>
             </div>
-            <h2 id="res-type-name" class="text-2xl sm:text-3xl font-extrabold text-[#161415] mt-1 tracking-wide">
-              美少女の皮を被った概念テロリスト
-            </h2>
-            <p id="res-catchcopy" class="text-xs sm:text-sm text-[#2b2427]/85 mt-2 font-semibold">
+
+            <p id="res-catchcopy" class="text-xs sm:text-sm text-[#2b2427]/85 mt-2 font-semibold max-w-xl mx-auto leading-relaxed text-balance-jp">
               キャッチコピー
             </p>
           </div>
 
           <!-- リアルタイム描画Canvasプレビュー（4:3 / 1200x900px） -->
-          <div class="max-w-2xl mx-auto rounded-2xl overflow-hidden shadow-xl border-2 border-[#b88a28] bg-[#161415] mb-5">
+          <div class="max-w-2xl mx-auto overflow-hidden border-2 border-[#141213] bg-[#141213] mb-6 shadow-[4px_4px_0px_#b08d42]">
             <canvas id="card-canvas" width="1200" height="900" class="w-full h-auto block" style="aspect-ratio: 4 / 3;"></canvas>
           </div>
 
-          <!-- アバター写真アップロード＆VRCネーム微調整 -->
-          <div class="bg-[#faf6f0] border border-[#b88a28]/70 rounded-2xl p-4 sm:p-5 mb-5">
-            <div class="text-xs sm:text-sm font-bold text-[#161415] tracking-wider mb-3 flex items-center gap-2">
-              <span class="w-2 h-2 rounded-full bg-[#840511]"></span>
-              <span>あなたのアバター写真＆名前をカードに合成（ブラウザ内完結・サーバー送信なし）</span>
+          <!-- アバター写真アップロード＆VRCネーム微調整（大きく目立つデザイン） -->
+          <div class="max-w-2xl mx-auto bg-[#f8f5ef] border-2 border-[#840511] p-4 sm:p-6 mb-6">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-3.5">
+              <div class="flex items-center gap-2">
+                <span class="inline-flex items-center justify-center px-2 py-0.5 bg-[#840511] text-white font-display text-[11px] font-bold">
+                  PHOTO &amp; NAME
+                </span>
+                <h3 class="text-base sm:text-lg font-extrabold text-[#141213]">
+                  <span class="phrase">あなたのアバター写真＆名前を</span><span class="phrase">カードに合成</span>
+                </h3>
+              </div>
+              <span class="text-[11px] font-bold text-[#856422] bg-white border border-[#b08d42]/60 px-2 py-0.5">
+                ブラウザ内完結・送信なし
+              </span>
             </div>
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+
+            <div class="space-y-3.5">
+              <!-- 大きく押しやすいアバター写真アップロード枠 -->
               <div>
-                <div class="flex items-center justify-between mb-1.5">
-                  <label class="block text-xs font-bold text-[#2b2427]">アバター写真を選ぶ</label>
-                  <button id="avatar-reset-btn" onclick="resetAvatarImage()" class="hidden text-[11px] font-bold text-[#840511] hover:underline">
-                    写真をリセット
+                <label for="avatar-upload" class="group cursor-pointer block w-full border-2 border-dashed border-[#840511] bg-white hover:bg-[#fffaf4] p-5 text-center transition">
+                  <div class="flex flex-col items-center justify-center gap-2">
+                    <div class="w-11 h-11 rounded-full bg-[#840511] text-[#f8f5ef] flex items-center justify-center group-hover:scale-105 transition-transform">
+                      <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 8.25V18a2.25 2.25 0 002.25 2.25h13.5A2.25 2.25 0 0021 18V8.25m-18 0h3.379a1.5 1.5 0 001.06-.44l1.122-1.12A1.5 1.5 0 019.621 6.25h4.758a1.5 1.5 0 011.06.44l1.122 1.12a1.5 1.5 0 001.06.44H21m-9 8.25a3 3 0 100-6 3 3 0 000 6z"/></svg>
+                    </div>
+                    <div id="avatar-upload-title" class="text-base sm:text-lg font-extrabold text-[#840511]">
+                      ここを押してアバター写真を選ぶ
+                    </div>
+                    <div id="avatar-upload-sub" class="text-xs sm:text-sm text-[#2b2427]/80 font-medium">
+                      <span class="phrase">選んだ瞬間に上の結果カードへ自動で合成されます</span><span class="phrase">（PNG / JPG対応）</span>
+                    </div>
+                    <span class="mt-1 inline-flex items-center px-5 py-2 bg-[#141213] group-hover:bg-[#840511] text-[#f8f5ef] text-xs sm:text-sm font-bold transition">
+                      画像ファイルを選択
+                    </span>
+                  </div>
+                </label>
+                <input type="file" id="avatar-upload" accept="image/*" class="hidden" />
+                <div class="flex justify-end mt-2">
+                  <button id="avatar-reset-btn" onclick="resetAvatarImage()" class="hidden text-xs font-bold text-[#840511] hover:underline bg-white px-3 py-1 border border-[#840511]/40">
+                    ✕ アバター写真をリセット
                   </button>
                 </div>
-                <input
-                  type="file"
-                  id="avatar-upload"
-                  accept="image/*"
-                  class="block w-full text-xs text-[#161415] file:mr-3 file:py-2 file:px-4 file:rounded-lg file:border file:border-[#b88a28] file:text-xs file:font-bold file:bg-[#840511] file:text-[#f3dc91] hover:file:bg-[#a80c1c] cursor-pointer bg-white border border-[#161415]/20 rounded-xl p-1"
-                />
               </div>
-              <div>
-                <label for="result-vrc-name" class="block text-xs font-bold text-[#2b2427] mb-1.5">VRCネームを編集</label>
+
+              <!-- VRCネーム編集欄 -->
+              <div class="bg-white border border-[#141213]/20 p-3.5">
+                <label for="result-vrc-name" class="block text-xs sm:text-sm font-bold text-[#141213] mb-1.5">
+                  VRCネームを編集（カードに即反映）
+                </label>
                 <input
                   type="text"
                   id="result-vrc-name"
                   maxlength="20"
                   placeholder="名無しの変人"
-                  class="w-full px-3.5 py-2 text-sm font-bold bg-white border border-[#161415]/25 rounded-xl text-[#161415] focus:outline-none focus:border-[#840511]"
+                  class="w-full px-3.5 py-2 text-sm sm:text-base font-bold bg-[#faf7f2] border border-[#141213]/30 text-[#141213] focus:outline-none focus:border-[#840511] transition"
                 />
               </div>
             </div>
@@ -570,20 +654,17 @@
 
           <!-- 保存・Xシェア・Discordコピー・もう一度診断するボタン -->
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-            <button onclick="downloadResultCard()" class="btn-crimson-metal w-full py-3.5 px-4 rounded-xl font-bold text-sm tracking-wider flex items-center justify-center gap-2">
-              <span>⬇</span>
+            <button onclick="downloadResultCard()" class="btn-crimson w-full py-3.5 px-4 font-bold text-sm flex items-center justify-center gap-2">
               <span>結果カードをPNG保存</span>
             </button>
-            <button onclick="copyResultText()" class="btn-ink-metal w-full py-3.5 px-4 rounded-xl font-bold text-sm tracking-wider flex items-center justify-center gap-2">
-              <span>📋</span>
+            <button onclick="copyResultText()" class="btn-ink w-full py-3.5 px-4 font-bold text-sm flex items-center justify-center gap-2">
               <span>結果をコピー（Discord用）</span>
             </button>
-            <button onclick="shareToX()" class="btn-ink-metal w-full py-3.5 px-4 rounded-xl font-bold text-sm tracking-wider flex items-center justify-center gap-2">
+            <button onclick="shareToX()" class="btn-ink w-full py-3.5 px-4 font-bold text-sm flex items-center justify-center gap-2">
               <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
               <span>Xでシェアする</span>
             </button>
-            <button onclick="restartQuiz()" class="btn-gold-metal w-full py-3.5 px-4 rounded-xl font-bold text-sm tracking-wider flex items-center justify-center gap-2">
-              <span>↻</span>
+            <button onclick="restartQuiz()" class="btn-brass w-full py-3.5 px-4 font-bold text-sm flex items-center justify-center gap-2">
               <span>もう一度診断する</span>
             </button>
           </div>
@@ -591,11 +672,10 @@
       </div>
 
       <!-- 5軸の％ゲージ -->
-      <div class="cafe-card rounded-3xl p-2.5 sm:p-3.5">
-        <div class="inner-gold-frame rounded-2xl p-5 sm:p-7">
-          <h3 class="text-lg sm:text-xl font-extrabold text-[#161415] tracking-wider mb-5 flex items-center gap-2.5">
-            <span class="w-2.5 h-2.5 rounded-full bg-[#840511]"></span>
-            <span>5軸バランス</span>
+      <div class="dict-card p-3">
+        <div class="dict-inner-frame p-5 sm:p-7">
+          <h3 class="text-lg sm:text-xl font-extrabold text-[#141213] mb-5 pb-2 border-b border-[#141213]/20">
+            5軸バランス
           </h3>
           <div id="res-gauges" class="space-y-5">
             <!-- JSで生成 -->
@@ -603,28 +683,41 @@
         </div>
       </div>
 
-      <!-- タイプ詳細解説 -->
-      <div class="cafe-card rounded-3xl p-2.5 sm:p-3.5">
-        <div class="inner-gold-frame rounded-2xl p-5 sm:p-7">
-          <h3 class="text-lg sm:text-xl font-extrabold text-[#161415] tracking-wider mb-5 flex items-center gap-2.5">
-            <span class="w-2.5 h-2.5 rounded-full bg-[#b88a28]"></span>
-            <span>タイプ詳細解説</span>
-          </h3>
-          <div id="res-details-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            <!-- JSで生成 -->
+      <!-- タイプ詳細解説（カテゴリー分けなし・段落文章＋相性のいいタイプ） -->
+      <div class="dict-card p-3">
+        <div class="dict-inner-frame p-5 sm:p-7">
+          <div class="flex items-baseline justify-between gap-2 mb-5 pb-2 border-b border-[#141213]/20">
+            <h3 class="text-lg sm:text-xl font-extrabold text-[#141213]">
+              タイプ解説
+            </h3>
+            <span id="res-detail-code-sub" class="font-display text-[11px] font-bold text-[#856422]/80">
+              CODE: IAXL-F
+            </span>
+          </div>
+          <div id="res-description-body" class="space-y-4 text-sm sm:text-[15px] text-[#141213] leading-[1.9]">
+            <!-- JSで3段落の解説を挿入 -->
+          </div>
+
+          <!-- 相性のいいタイプ -->
+          <div class="mt-6 pt-5 border-t border-[#b08d42]/50">
+            <div class="bg-[#f8f5ef] border-l-4 border-[#840511] px-4 py-3.5">
+              <div class="text-xs font-extrabold text-[#840511] mb-1">相性のいいタイプ</div>
+              <div id="res-compatible-text" class="text-sm sm:text-[15px] font-bold text-[#141213] leading-relaxed">
+                <!-- JSで挿入 -->
+              </div>
+            </div>
           </div>
         </div>
       </div>
 
-      <!-- あなたと同じ結果の人！（変な人CAFE紹介・黒×深紅×金の特別招待デザイン） -->
-      <div class="cafe-card-dark rounded-3xl p-2.5 sm:p-3.5">
-        <div class="inner-gold-frame rounded-2xl p-5 sm:p-7">
-          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#840511] border border-[#f3dc91] text-[#f3dc91] font-display text-[11px] tracking-[0.18em] uppercase mb-3">
-            <span class="w-1.5 h-1.5 rounded-full bg-[#f3dc91]"></span>
-            <span>VRChat Event Invitation</span>
+      <!-- あなたと同じ結果の人！（変な人CAFE紹介・黒×深紅×金） -->
+      <div class="dict-card-dark p-3">
+        <div class="dict-inner-frame p-5 sm:p-7">
+          <div class="inline-block px-3 py-1 bg-[#840511] text-[#f8f5ef] font-display text-[11px] tracking-[0.14em] uppercase mb-3">
+            VRChat Event Invitation
           </div>
 
-          <h3 id="cafe-section-title" class="text-lg sm:text-2xl font-bold text-gold-foil-light tracking-wide mb-4">
+          <h3 id="cafe-section-title" class="text-lg sm:text-2xl font-bold text-[#dfc583] mb-4 leading-snug text-balance-jp">
             あなたと同じタイプの人が『変な人CAFE』にいます！
           </h3>
 
@@ -632,20 +725,20 @@
             <!-- JSで生成 -->
           </div>
 
-          <div class="gold-divider my-5"></div>
+          <div class="dict-divider my-5"></div>
 
           <!-- イベント基本情報・リンク枠 -->
-          <div class="bg-[#120e10]/85 border border-[#b88a28]/55 rounded-2xl p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-            <div class="space-y-1.5 text-xs sm:text-sm text-[#faf6f0]/90">
-              <div class="font-bold text-[#f3dc91] text-sm sm:text-base tracking-wider">☕ 変な人CAFE（VRChatイベント）</div>
-              <div>開催日時：毎週〇曜日 22:00〜23:30（※仮）</div>
-              <div>Join方法：VRCグループインスタンスへJoin（※仮）</div>
+          <div class="bg-[#1e1a1c] border border-[#b08d42]/55 p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div class="space-y-1 text-xs sm:text-sm text-[#f8f5ef]/90">
+              <div class="font-bold text-[#dfc583] text-sm sm:text-base">変な人CAFE（VRChatイベント）</div>
+              <div>グループID：<span class="font-display font-bold text-[#dfc583]">SRBSZ.0865</span></div>
+              <div>Join方法：VRCグループインスタンスへJoin</div>
             </div>
             <div class="flex flex-wrap gap-2.5 shrink-0">
-              <a id="link-vrc-group" href="#" onclick="openExternalLink('vrcGroupUrl', 'VRCグループ'); return false;" class="btn-gold-metal px-4 py-2.5 rounded-xl font-bold text-xs sm:text-sm tracking-wider">
+              <a id="link-vrc-group" href="https://vrc.group/SRBSZ.0865" target="_blank" rel="noopener noreferrer" class="btn-brass px-4 py-2.5 font-bold text-xs sm:text-sm">
                 VRCグループ →
               </a>
-              <a id="link-official-x" href="#" onclick="openExternalLink('officialXUrl', '公式X'); return false;" class="btn-crimson-metal px-4 py-2.5 rounded-xl font-bold text-xs sm:text-sm tracking-wider">
+              <a id="link-official-x" href="https://x.com/Hennahito_VRC" target="_blank" rel="noopener noreferrer" class="btn-crimson px-4 py-2.5 font-bold text-xs sm:text-sm">
                 公式X →
               </a>
             </div>
@@ -655,10 +748,10 @@
 
       <!-- 下部アクション -->
       <div class="flex flex-col sm:flex-row items-center justify-center gap-3.5 pt-2 pb-8">
-        <button onclick="showScreen('types')" class="btn-ink-metal w-full sm:w-auto px-7 py-3 rounded-xl font-bold text-sm tracking-wider">
+        <button onclick="showScreen('types')" class="btn-ink w-full sm:w-auto px-7 py-3 font-bold text-sm">
           全16タイプ一覧を見る
         </button>
-        <button onclick="restartQuiz()" class="btn-gold-metal w-full sm:w-auto px-7 py-3 rounded-xl font-bold text-sm tracking-wider">
+        <button onclick="restartQuiz()" class="btn-brass w-full sm:w-auto px-7 py-3 font-bold text-sm">
           もう一度診断する
         </button>
       </div>
@@ -666,20 +759,23 @@
 
     <!-- ==================== 4. 全16タイプ一覧画面 ==================== -->
     <section id="screen-types" class="hidden animate-fade-in space-y-8">
-      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b-2 border-[#b88a28]/60 pb-4">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b-2 border-[#141213] pb-4">
         <div>
-          <h2 class="text-2xl sm:text-3xl font-extrabold text-[#161415] tracking-widest flex items-center gap-2.5">
-            <span class="w-3 h-3 rounded-full bg-[#840511]"></span>
-            <span>全16タイプ一覧</span>
+          <h2 class="text-2xl sm:text-3xl font-black text-[#141213]">
+            全16タイプ一覧
           </h2>
-          <p class="text-xs sm:text-sm text-[#2b2427]/80 mt-1">各タイプをクリックすると詳細解説を確認できます。</p>
+          <p class="text-xs sm:text-sm text-[#2b2427]/80 mt-1">
+            <span class="phrase">各タイプをクリックすると</span><span class="phrase">詳細解説を確認できます。</span>
+          </p>
         </div>
-        <button onclick="showScreen('top')" class="btn-crimson-metal self-start sm:self-auto px-5 py-2.5 rounded-xl font-bold text-xs sm:text-sm tracking-wider">
-          診断トップへ
-        </button>
+        <div class="flex flex-wrap items-center gap-2.5">
+          <button onclick="showScreen('top')" class="btn-crimson px-5 py-2.5 font-bold text-xs sm:text-sm">
+            診断トップへ
+          </button>
+        </div>
       </div>
 
-      <div id="types-list-container" class="space-y-8">
+      <div id="types-list-container" class="space-y-9">
         <!-- JSで生成 -->
       </div>
     </section>
@@ -687,31 +783,42 @@
   </main>
 
   <!-- ==================== タイプ詳細モーダル ==================== -->
-  <div id="type-modal" class="hidden fixed inset-0 z-50 bg-[#161415]/75 backdrop-blur-sm flex items-center justify-center p-4" onclick="closeTypeModal()">
-    <div class="cafe-card rounded-3xl max-w-2xl w-full max-h-[88vh] overflow-y-auto p-2.5 sm:p-3 animate-slide-up" onclick="event.stopPropagation()">
-      <div class="inner-gold-frame rounded-2xl p-5 sm:p-7">
-        <div class="flex items-start justify-between gap-4 pb-4 border-b border-[#b88a28]/45 mb-5">
-          <div>
-            <div id="modal-code" class="font-display text-sm tracking-[0.2em] text-[#840511] font-extrabold">VAOL</div>
-            <h3 id="modal-name" class="text-xl sm:text-2xl font-extrabold text-[#161415] mt-0.5">タイプ名</h3>
-            <p id="modal-catch" class="text-xs sm:text-sm text-[#2b2427]/80 mt-1 font-semibold">キャッチコピー</p>
+  <div id="type-modal" class="hidden fixed inset-0 z-50 bg-[#141213]/75 backdrop-blur-sm flex items-center justify-center p-4" onclick="closeTypeModal()">
+    <div class="dict-card max-w-2xl w-full max-h-[88vh] overflow-y-auto p-3 animate-slide-up" onclick="event.stopPropagation()">
+      <div class="dict-inner-frame p-5 sm:p-7">
+        <div class="flex items-start justify-between gap-4 pb-4 border-b border-[#141213]/20 mb-5">
+          <div class="flex-1">
+            <div class="flex flex-wrap items-center gap-2 mb-2">
+              <span id="modal-group" class="px-2.5 py-0.5 bg-[#141213] text-[#dfc583] text-[11px] font-bold">グループ</span>
+              <span id="modal-code" class="font-display text-[11px] text-[#856422] font-bold">CODE: VAOL</span>
+            </div>
+            <div class="inline-block bg-[#840511] border border-[#141213] px-3.5 py-2 shadow-[2px_2px_0px_#141213]">
+              <h3 id="modal-name" class="text-lg sm:text-xl font-black text-[#f8f5ef] leading-snug">タイプ名</h3>
+            </div>
           </div>
-          <button onclick="closeTypeModal()" class="w-9 h-9 rounded-xl border border-[#b88a28] bg-[#faf6f0] hover:bg-[#840511] text-[#161415] hover:text-white flex items-center justify-center shrink-0 font-bold transition">✕</button>
+          <button onclick="closeTypeModal()" class="w-9 h-9 border border-[#141213]/40 bg-[#f8f5ef] hover:bg-[#840511] text-[#141213] hover:text-white flex items-center justify-center shrink-0 font-bold transition">✕</button>
         </div>
 
-        <div id="modal-body" class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
-          <!-- JSで挿入 -->
+        <div id="modal-body" class="space-y-3.5 text-sm text-[#141213] leading-[1.85]">
+          <!-- JSで3段落解説を挿入 -->
+        </div>
+
+        <div class="mt-5 pt-4 border-t border-[#b08d42]/50">
+          <div class="bg-[#f8f5ef] border-l-4 border-[#840511] px-4 py-3">
+            <div class="text-xs font-extrabold text-[#840511] mb-1">相性のいいタイプ</div>
+            <div id="modal-compatible" class="text-xs sm:text-sm font-bold text-[#141213] leading-relaxed"></div>
+          </div>
         </div>
 
         <div class="mt-6 text-right">
-          <button onclick="closeTypeModal()" class="btn-ink-metal px-6 py-2 rounded-xl text-xs sm:text-sm font-bold">閉じる</button>
+          <button onclick="closeTypeModal()" class="btn-ink px-6 py-2 text-xs sm:text-sm font-bold">閉じる</button>
         </div>
       </div>
     </div>
   </div>
 
   <!-- トースト通知 -->
-  <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 bg-[#161415] border-2 border-[#b88a28] text-[#f3dc91] text-xs sm:text-sm font-bold px-5 py-3 rounded-full shadow-2xl opacity-0 pointer-events-none transition-opacity duration-300 text-center max-w-[90vw]">
+  <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 bg-[#141213] border-2 border-[#b08d42] text-[#dfc583] text-xs sm:text-sm font-bold px-5 py-3 shadow-2xl opacity-0 pointer-events-none transition-opacity duration-300 text-center max-w-[90vw]">
     通知メッセージ
   </div>
 
@@ -719,258 +826,299 @@
     /* =========================================================================
        【運営者用設定・データ編集エリア】
        ・SITE_CONFIG : 自作アイコン＆ロゴのパス、制作者パネル表示ON/OFF、公式リンク
-       ・QUESTIONS   : 全19問の質問文
-       ・TYPES       : 全16タイプの名前・解説
+       ・QUESTIONS   : 全17問の質問文
+       ・TYPES       : 全16タイプの名前・意味の切れ目配列・3段落解説・相性
        ・CAFE_CASTS  : 変な人CAFEのキャスト情報
        ========================================================================= */
 
     const SITE_CONFIG = {
-      // 本番公開時、自作の「変」アイコン画像を固定表示する場合はここにパスを指定します
-      // 例: brandIconUrl: "images/brand_icon.png"
+      // 本番公開時、GitHubへ直アップロードした「変」アイコンのファイル名を指定します
+      // 例: brandIconUrl: "icon.png"
       brandIconUrl: "",
 
-      // 本番公開時、自作の「変な人」タイトルロゴ画像を固定表示する場合はここにパスを指定します
-      // 例: titleLogoUrl: "images/hennahito_logo.png"
+      // 本番公開時、GitHubへ直アップロードした「変な人」タイトルロゴのファイル名を指定します
+      // 例: titleLogoUrl: "logo.png"
       titleLogoUrl: "",
 
-      // トップ画面に「制作者用：アイコン・ロゴ画像の差し込みテスト」折りたたみパネルを表示するか
+      // トップ画面に「制作者用：アイコン・タイトル画像の挿入」パネルを表示するか（本番公開時は false に変更）
       showCreatorUploader: true,
 
-      // 変な人CAFE 公式リンク（空文字の場合はダミー通知を表示）
-      vrcGroupUrl: "",
-      officialXUrl: "",
+      // 変な人CAFE 公式リンク
+      vrcGroupUrl: "https://vrc.group/SRBSZ.0865",
+      officialXUrl: "https://x.com/Hennahito_VRC",
     };
 
-    // 4グループ定義（トランプモチーフなし・シンプルなカラー＆ラベル）
+    const STORAGE_KEY_ICON = 'hennahito_custom_brand_icon_v1';
+    const STORAGE_KEY_LOGO = 'hennahito_custom_title_logo_v1';
+
+    // 日本語メインの4グループ定義
     const GROUPS = {
-      VA: { name: 'VA系（外見 × 発信）', subtitle: '見た目でインパクトを与え、自分から場を動かすエンターテイナー群', accent: '#840511' },
-      VC: { name: 'VC系（外見 × 反応）', subtitle: '奇抜な見た目で待機し、誰かのリアクションを待つ静かなる異物群', accent: '#161415' },
-      IA: { name: 'IA系（中身 × 発信）', subtitle: '見た目は普通なのに、言動や企画力で場をかき回す仕掛け人群', accent: '#840511' },
-      IC: { name: 'IC系（中身 × 反応）', subtitle: '最初は普通に見えるが、仲良くなるほどヤバさが出るスルメ群', accent: '#161415' },
+      VA: {
+        name: '【見た目 × 発信】魅せ場づくり系',
+        shortName: '魅せ場づくり系',
+        axisLabel: '見た目 × 発信',
+        subtitle: 'アバターやギミックのインパクトを武器に、自分から場を盛り上げるエンターテイナーたち。',
+        accent: '#840511'
+      },
+      VC: {
+        name: '【見た目 × 反応】佇まいオーラ系',
+        shortName: '佇まいオーラ系',
+        axisLabel: '見た目 × 反応',
+        subtitle: '自分からグイグイ行かなくても、見た目や独特の空気感で自然と視線を集めるタイプ。',
+        accent: '#141213'
+      },
+      IA: {
+        name: '【中身 × 発信】トーク＆仕掛け系',
+        shortName: 'トーク＆仕掛け系',
+        axisLabel: '中身 × 発信',
+        subtitle: '見た目は自然なのに、トーク力・熱量・企画力で場の空気を一気に持っていく仕掛け人たち。',
+        accent: '#840511'
+      },
+      IC: {
+        name: '【中身 × 反応】じわじわスルメ系',
+        shortName: 'じわじわスルメ系',
+        axisLabel: '中身 × 反応',
+        subtitle: '第一印象は落ち着いていて普通。でも仲良くなるほどクセになる、噛めば噛むほど味が出るタイプ。',
+        accent: '#141213'
+      },
     };
 
-    // 5軸定義
+    // 5軸定義（日本語メイン）
     const AXES = [
-      { key: 'VI', left: { code: 'V', label: '外見' }, right: { code: 'I', label: '中身' } },
+      { key: 'VI', left: { code: 'V', label: '見た目' }, right: { code: 'I', label: '中身' } },
       { key: 'AC', left: { code: 'A', label: '発信' }, right: { code: 'C', label: '反応' } },
       { key: 'OX', left: { code: 'O', label: '王道' }, right: { code: 'X', label: 'カオス' } },
       { key: 'LN', left: { code: 'L', label: '計算' }, right: { code: 'N', label: '天然' } },
-      { key: 'PF', left: { code: 'P', label: 'パブリック' }, right: { code: 'F', label: 'プラベ' } },
+      { key: 'PF', left: { code: 'P', label: 'パブリック' }, right: { code: 'F', label: 'フレプラ' } },
     ];
 
-    // 1. 全19問データ（reverse: true で符号反転 / weight: 1.1 で同点防止の代表質問）
+    // 1. 全17問データ（軸1〜4：各4問 / 軸5：1問、真ん中はフレプラ解放型）
     const QUESTIONS = [
-      // 軸1: V(外見) vs I(中身)
-      { id: 1,  axis: 'VI', axisName: '軸1：外見 ⇔ 中身', text: 'まだ一言も会話していない（または絡んでいない）状態でも、アバターや佇まいだけで「なんか変な人だな」と気づかれがちだ。', reverse: false, weight: 1.1 },
-      { id: 2,  axis: 'VI', axisName: '軸1：外見 ⇔ 中身', text: '普段使うアバターは、一般的な美少女・イケメン系よりも、人外・ネタ系・クセ強改変を選びがちだ。', reverse: false, weight: 1.0 },
-      { id: 3,  axis: 'VI', axisName: '軸1：外見 ⇔ 中身', text: '自分の面白さや変なところは、じっくり話したり何度も遊んだりしないと伝わらないと思う。', reverse: true, weight: 1.0 },
-      { id: 4,  axis: 'VI', axisName: '軸1：外見 ⇔ 中身', text: 'アバターのギミックや見た目よりも、会話のテンポや発言内容で笑いをとる方が得意だ。', reverse: true, weight: 1.0 },
+      // 軸1: 見た目(V) vs 中身(I)
+      { id: 1,  axis: 'VI', text: 'まだ一言も会話していない状態でも、アバターの見た目や佇まいだけで「個性的な人だな」「面白そうだな」と注目されがちだ。', reverse: false, weight: 1.1 },
+      { id: 2,  axis: 'VI', text: '普段使うアバターは、王道の美少女・イケメン系よりも、人外・ネタ系・クセ強改変を選びがちだ。', reverse: false, weight: 1.0 },
+      { id: 3,  axis: 'VI', text: '自分の面白さや意外な一面は、じっくり話したり何度も遊んだりしないと伝わらないと思う。', reverse: true, weight: 1.0 },
+      { id: 4,  axis: 'VI', text: 'アバターの見た目やギミックよりも、一緒に遊んだりやり取りしたりする中（会話・チャット等）で自分の個性が出るタイプだ。', reverse: true, weight: 1.0 },
 
-      // 軸2: A(発信) vs C(反応)
-      { id: 5,  axis: 'AC', axisName: '軸2：発信 ⇔ 反応', text: '場の空気が静かになったとき、自分から謎の話題を振ったり、変な動き・ポーズを始めたりしがちだ。', reverse: false, weight: 1.0 },
-      { id: 6,  axis: 'AC', axisName: '軸2：発信 ⇔ 反応', text: '誰かのアクションを待つより、自分からボケたり、フルトラやジェスチャーで面白い絵面を仕掛けたりする方が多い。', reverse: false, weight: 1.1 },
-      { id: 7,  axis: 'AC', axisName: '軸2：発信 ⇔ 反応', text: '自分から仕掛けるのは苦手だが、誰かの発言や動きに合わせて、一言やジェスチャー（動き）で乗っかるのは得意だ。', reverse: true, weight: 1.0 },
-      { id: 8,  axis: 'AC', axisName: '軸2：発信 ⇔ 反応', text: '鏡の前や輪の端っこでみんなのやり取りを眺め、ここぞという時だけ絶妙なツッコミや謎のリアクションを差し込むタイプだ。', reverse: true, weight: 1.0 },
+      // 軸2: 発信(A) vs 反応(C)
+      { id: 5,  axis: 'AC', text: '場の空気が静かになったとき、自分から話題を振ったり、何かアクションを起こしたりして空気を動かしがちだ。', reverse: false, weight: 1.0 },
+      { id: 6,  axis: 'AC', text: '誰かからのアクションを待つより、自分から話しかけたり、ノリや遊びを仕掛けたりする方が多い。', reverse: false, weight: 1.1 },
+      { id: 7,  axis: 'AC', text: '自分から話題やノリを始めるより、誰かが振ってくれた流れに乗っかったりリアクションしたりする方が落ち着く。', reverse: true, weight: 1.0 },
+      { id: 8,  axis: 'AC', text: '輪の中心で引っ張るよりも、少し引いた位置からみんなのやり取りを眺め、ここぞという時に一言や動きを差し込むタイプだ。', reverse: true, weight: 1.0 },
 
-      // 軸3: O(王道) vs X(カオス)
-      { id: 9,  axis: 'OX', axisName: '軸3：王道 ⇔ カオス', text: '自分のボケやノリは、相手が「あー、そういうことねｗ」とすぐに理解してツッコめるような、わかりやすいタイプだと思う。', reverse: false, weight: 1.0 },
-      { id: 10, axis: 'OX', axisName: '軸3：王道 ⇔ カオス', text: '自分の言動に対して「よくわからないけど面白い」「なんでそうなった？」と困惑されることが多い。', reverse: true, weight: 1.0 },
-      { id: 11, axis: 'OX', axisName: '軸3：王道 ⇔ カオス', text: '脈絡のない展開や、場の空気がちょっとバグるような不条理なノリが大好きだ。', reverse: true, weight: 1.1 },
-      { id: 12, axis: 'OX', axisName: '軸3：王道 ⇔ カオス', text: 'RP（ロールプレイ）やノリに乗るときは、定番のキャラやわかりやすい展開を演じる方がやりやすく、楽しい。', reverse: false, weight: 1.0 },
+      // 軸3: 王道(O) vs カオス(X)
+      { id: 9,  axis: 'OX', text: '自分のボケやノリは、相手が「あー、そういうことねｗ」とすぐに理解してツッコめるような、わかりやすいタイプだと思う。', reverse: false, weight: 1.0 },
+      { id: 10, axis: 'OX', text: '自分の言動に対して「よくわからないけど面白い」「なんでそうなった？」と困惑されることが多い。', reverse: true, weight: 1.0 },
+      { id: 11, axis: 'OX', text: '脈絡のない展開や、場の空気がちょっとバグるような不条理なノリが大好きだ。', reverse: true, weight: 1.1 },
+      { id: 12, axis: 'OX', text: 'みんなで茶番やノリで遊ぶときは、定番のお約束やわかりやすい展開に乗る方が楽しい。', reverse: false, weight: 1.0 },
 
-      // 軸4: L(計算) vs N(天然)
-      { id: 13, axis: 'LN', axisName: '軸4：計算 ⇔ 天然', text: '自分が「変な人」だと思われる言動は、だいたい「今これやったら面白いな」と計算してやっている。', reverse: false, weight: 1.1 },
-      { id: 14, axis: 'LN', axisName: '軸4：計算 ⇔ 天然', text: 'アバターの改変やRP、自分の変なこだわりについて、「なぜそうしているのか」を聞かれたら筋道立てて説明できる。', reverse: false, weight: 1.0 },
-      { id: 15, axis: 'LN', axisName: '軸4：計算 ⇔ 天然', text: '本人は至って真面目に話しているだけなのに、なぜか周りの人に笑われることがある。', reverse: true, weight: 1.0 },
-      { id: 16, axis: 'LN', axisName: '軸4：計算 ⇔ 天然', text: '面白いことを思いついたら、ウケるかどうか考える前に体や口が先に動いている。', reverse: true, weight: 1.0 },
+      // 軸4: 計算(L) vs 天然(N)
+      { id: 13, axis: 'LN', text: '周りから「面白い」「変わってるね」と言われる言動は、だいたい「今これやったらウケるな」と計算してやっている。', reverse: false, weight: 1.1 },
+      { id: 14, axis: 'LN', text: 'アバターの改変や自分のちょっとしたこだわりについて、「なぜそうしているのか」を聞かれたら筋道立てて説明できる。', reverse: false, weight: 1.0 },
+      { id: 15, axis: 'LN', text: '本人は至って真面目に話しているだけなのに、なぜか周りの人に笑われることがある。', reverse: true, weight: 1.0 },
+      { id: 16, axis: 'LN', text: '面白いことを思いついたら、ウケるかどうか考える前に体や口が先に動いている。', reverse: true, weight: 1.0 },
 
-      // 軸5: -P(パブリック型) vs -F(プラベ型)
-      { id: 17, axis: 'PF', axisName: '軸5：パブリック ⇔ プラベ', text: '初対面の人やパブリックインスタンスでも、自分の変なノリやクセを隠さず出せる。', reverse: false, weight: 1.1 },
-      { id: 18, axis: 'PF', axisName: '軸5：パブリック ⇔ プラベ', text: '自分の変なところを全開にできるのは、気心の知れたフレオン・フレプラの空間だけだ。', reverse: true, weight: 1.0 },
-      { id: 19, axis: 'PF', axisName: '軸5：パブリック ⇔ プラベ', text: 'むしろ「知らない人の前」だからこそ、振り切ったムーブやRPがやりやすいと感じる。', reverse: false, weight: 1.0 },
+      // 軸5: パブリック全開型(-P) vs フレプラ解放型(-F) ※1問のみ・真ん中(0)はフレプラ解放型
+      { id: 17, axis: 'PF', text: '初対面の人やパブリックインスタンスでも、普段どおりのテンションや自分のノリを出せる。', reverse: false, weight: 1.0 },
     ];
 
-    // 2. 全16タイプデータ
+    // 2. 全16タイプデータ（nameChunksで意味の切れ目による改行を綺麗に制御）
     const TYPES = {
       VAOL: {
         code: 'VAOL', group: 'VA',
-        name: 'お祭りギミック司会者',
-        catchcopy: 'ウケるツボを熟知した、サービス精神の塊エンターテイナー',
-        personality: 'サービス精神旺盛な演出家。人が笑うタイミングやウケるツボを熟知している。',
-        world: 'イベント系ワールド、ゲームワールド、賑やかなフレプラ。',
-        position: '場の盛り上げ役、企画の進行役、パーティーの主役。',
-        avatar: '季節モノやイベントに合わせた衣装チェンジ、パーティクル・SEなど「人が喜ぶ仕掛け」を複数仕込んだエンターテイナー改変。',
-        rp: '司会や店員、季節キャラなど、場の空気を盛り上げるためのわかりやすいRPをノリノリでこなす。',
-        friend: '「そのギミック面白いですね！」と囲まれたところからフレンド申請が飛んでくる。',
+        name: '盛り上げお祭り番長系変な人！',
+        nameChunks: ['盛り上げ', 'お祭り番長', '系変な人！'],
+        catchcopy: '「楽しい空気は自分で作る！」を地で行く、ウケるツボを熟知したエンターテイナー。',
+        paragraphs: [
+          '「楽しい空気は自分で作る！」を地で行く、ウケるツボを熟知したエンターテイナー。サービス精神の塊で、周りが笑ってくれる瞬間に一番の喜びを感じます。ただ派手なだけでなく「今このタイミングでこれを出したら盛り上がるな」という計算と気配りがしっかり働いているため、どんな輪に入ってもすぐに場の中心になれるタイプです。',
+          'イベント系ワールドやゲームワールド、賑やかなフレプラによく出没し、ハロウィンやクリスマスなど季節のイベントになると誰よりも早く専用改変やネタギミックを仕上げて披露してくれます。衣装チェンジやパーティクル、SE、小道具など「人が見て喜ぶ仕掛け」を複数仕込みがちで、司会や店員RPなどもノリノリでこなせる器用さも持ち合わせています。',
+          '周りからは「あの人がいると絶対盛り上がる」「いつも準備がすごくて尊敬する」と厚く頼りにされる、頼もしいムードメーカーです。'
+        ],
+        compatible: '的確すぎるツッコミ職人系変な人！（仕込んだネタを全部拾って美味しくしてくれる最高の相方）',
       },
       VAON: {
         code: 'VAON', group: 'VA',
-        name: '純粋なるネタアバ特攻隊長',
-        catchcopy: '楽しいことへ一直線！見た瞬間に笑顔を運ぶ陽キャ変人',
-        personality: '自分が面白いと思ったものを全力で楽しむ、素直でパワフルな陽キャ変人。',
-        world: 'JPT、ポピ横、パブリックのゲームワールド。',
-        position: '突撃隊長、わかりやすくツッコまれる愛されボケ担当。',
-        avatar: '配布のネタアバ、巨大・極小アバター、インパクト重視の着ぐるみや人外など、見た瞬間に笑えるものを気分で着替える。',
-        rp: '細かい設定より勢い重視。アバターの見た目に引っ張られてその場のノリでキャラになりきる。',
-        friend: 'パブリックで初対面の輪に飛び込んで一緒に笑い、そのままフレンドになる。',
+        name: '純粋なるネタアバ特攻隊長系変な人！',
+        nameChunks: ['純粋なる', 'ネタアバ特攻隊長', '系変な人！'],
+        catchcopy: '考えるより先に飛び込み、見た瞬間に笑顔を運んでくるパワフルな陽キャ枠。',
+        paragraphs: [
+          '考えるより先に飛び込み、見た瞬間に笑顔を運んでくるパワフルな陽キャ枠。自分が「これ面白い！」と思ったものを純粋に全力で楽しむタイプで、細かい段取りやウケ狙いの計算よりも、その場の勢いとノリを大事にします。そのため、見ている側もつられて笑顔になってしまう不思議な愛嬌があります。',
+          'JPTやポピ横、パブリックのゲームワールドなど人の多い場所が主戦場。初対面の輪にも物怖じせず突撃し、3分後にはみんなで大爆笑してフレンドになっていることがよくあります。配布のネタアバ、巨大・極小アバター、着ぐるみや人外など「視界に入った瞬間に笑えるもの」を気分でコロコロ着替え、アバターの見た目に引っ張られて即興でキャラになりきることも。',
+          '周りからは「元気すぎて羨ましい」「一緒にいると細かい悩みが吹き飛ぶ」と無条件で愛される存在です。'
+        ],
+        compatible: '聞き上手なマイペース天然系変な人！（どんな暴走ムーブもニコニコ見守ってくれて居心地が最高）',
       },
       VAXL: {
         code: 'VAXL', group: 'VA',
-        name: '確信犯の概念クリエイター',
-        catchcopy: '常識をバグらせる仕掛けを愛する、知的なトリックスター',
-        personality: '「人の常識をバグらせたい」という知的好奇心と悪戯心の塊。',
-        world: '展示系ワールド、パーティクルライブ、深夜のフレオン。',
-        position: '場の空気を一瞬で異空間に変えるトリックスター。',
-        avatar: '独自のシェーダー芸、幾何学・人外・メカ系、視界ジャックしないギリギリを攻める自作ギミックを詰め込んだ技術寄り改変。',
-        rp: '異星人や謎の概念など、緻密な独自設定を裏に仕込んだ「世界観バグらせ系RP」を好む。',
-        friend: '技術勢や変人好きから「それどうやって作ってるんですか！？」と食いつかれる。',
+        name: '確信犯の常識バグらせ系変な人！',
+        nameChunks: ['確信犯の', '常識バグらせ', '系変な人！'],
+        catchcopy: '「それどうなってるの！？」と言わせたい、知的な悪戯っ子。',
+        paragraphs: [
+          '「それどうなってるの！？」と言わせたい、知的な悪戯っ子。普通の笑いでは満足できず、人の常識や視覚をちょっとバグらせることに知的好奇心をくすぐられるタイプです。一見カオスな見た目や挙動の裏には、実は緻密なロジックや技術へのこだわりがびっしり詰まっています。',
+          '展示系ワールドやパーティクルライブ、深夜の技術勢が集まるフレオンに出没しがちで、ワールドのギミックやシェーダーの仕組みを眺めながら次のネタを静かに企んでいます。独自のシェーダー芸や幾何学・人外・メカ系、視界ジャックしないギリギリを攻める自作ギミックなど技術寄りの改変が多く、異星人や謎の概念といった凝った裏設定を持っていることも珍しくありません。',
+          '周りからは「発想が天才すぎてついていけない」「技術力の無駄遣いが最高すぎる」と、リスペクト混じりに面白がられています。'
+        ],
+        compatible: '沼の底にいる独自理論系変な人！（ギミックの裏話やこだわりを何時間でも熱く語り合える）',
       },
       VAXN: {
         code: 'VAXN', group: 'VA',
-        name: '予測不能な野生のUMA',
-        catchcopy: '誰にも制御できない！感性が宇宙レベルのフリーダム存在',
-        personality: '感性が完全に宇宙人。本人は至って普通に交流しているつもり。',
-        world: 'パブリックの雑談ワ、ホラーワ、なぜか迷い込んだ海外インスタンス。',
-        position: '誰にも制御できないフリーダム枠、嵐を呼ぶ存在。',
-        avatar: '脈絡のない小物やアクセが大量に盛られたカオス改変や、何の生き物か説明できない謎のクリーチャーを普段使いしている。',
-        rp: 'RPしているつもりはないのに、挙動と見た目が独特すぎて周りから勝手に「そういうキャラ」だと思われている。',
-        friend: '謎のムーブに巻き込まれた人が「こいつ面白すぎる」と面白がって申請する。',
+        name: '予測不能な野生のUMA系変な人！',
+        nameChunks: ['予測不能な', '野生のUMA', '系変な人！'],
+        catchcopy: '誰にも制御できない、感性が宇宙レベルのフリーダム存在。',
+        paragraphs: [
+          '誰にも制御できない、感性が宇宙レベルのフリーダム存在。本人は至って普通にVRCを楽しんでいるだけなのに、感性も行動も完全に規格外な天然カオスタイプです。空気を読むとか狙ってボケるといった概念を超越しており、そこに現れるだけで予測不能なドラマが生まれます。',
+          'パブリックの雑談ワールドやホラーワールド、なぜか迷い込んだ海外インスタンスなど行動範囲が謎に広く、フレンドがJoinした瞬間に「なんで今その状況になってるの！？」とツッコまれる率No.1。脈絡のない小物やアクセが大量に盛られたカオス改変や、何の生き物か説明できない謎のクリーチャーを普段使いしがちで、RPしているつもりはないのに周りからは勝手に「そういうキャラ」だと思われています。',
+          '周りからは「次に何をしでかすか全く読めない」「気づくと目で追ってしまう」と、目が離せない不思議な魅力を放っています。'
+        ],
+        compatible: 'キレキレ進行名司会系変な人！（予測不能な暴走をうまく拾ってエンタメに昇華してくれる）',
       },
       VCOL: {
         code: 'VCOL', group: 'VC',
-        name: '出落ち待ちの戦略的オブジェ',
-        catchcopy: '視界の端でツッコミの「間」を測る、冷静なシュール置物',
-        personality: '冷静で観察眼が鋭い。ツッコまれる絶妙な「間」を計算している。',
-        world: 'チルワ、鏡の前、フレプラの隅っこ。',
-        position: '視界の端に常にいるツッコミ待ち要員、シュールな置物。',
-        avatar: 'ベースは普通でも「絶妙にツッコミ待ちの小物（謎のTシャツ文字、頭の飾り、変な持ち物など）」を1点ピンポイントで仕込んでいる。',
-        rp: '自分からは仕掛けないが、見た目にツッコまれた瞬間だけスイッチが入ってミニコントやRPに乗っかる。',
-        friend: '「それ何ですかｗ」と声をかけられ、そこから会話が弾んで仲良くなる。',
+        name: 'ツッコミ待ちの戦略オブジェ系変な人！',
+        nameChunks: ['ツッコミ待ちの', '戦略オブジェ', '系変な人！'],
+        catchcopy: '視界の端でベストな「間」を測る、冷静なシュール待機勢。',
+        paragraphs: [
+          '視界の端でベストな「間」を測る、冷静なシュール待機勢。自分から大声でボケに行くのではなく、「気づいた人からツッコまれる瞬間」を静かに楽しむクールな計算派です。観察眼が鋭く、誰の視界に自分がどう映っているかを冷静に把握しています。',
+          'チルワや鏡の前、フレプラの隅っこにさりげなく陣取っており、会話に割り込むわけでもないのに、ふと横を見たフレンドが「ちょっと待って、それ何！？ｗ」と吹き出すのがお決まりのパターン。ベースは普通でも、謎の文字Tシャツや頭に乗った変な物体、シュールな持ち物など「絶妙にツッコミ待ちの小物」を1点ピンポイントで仕込んでいて、ツッコまれた瞬間だけスイッチが入ってノリに乗ります。',
+          '周りからは「気づいたときのジワジワ感がすごい」「話しかけると意外とノリが良くて面白い」と好印象を持たれやすいタイプです。'
+        ],
+        compatible: '盛り上げお祭り番長系変な人！（仕込んだ小ネタを秒速で見つけてみんなに紹介してくれる）',
       },
       VCON: {
         code: 'VCON', group: 'VC',
-        name: '愛され系マスコット無言勢',
-        catchcopy: 'そこにいるだけで癒やしと笑いを生む、平和な愛玩枠',
-        personality: '穏やかでマイペース。見た目が変なだけで中身は平和そのもの。',
-        world: 'チルワ、おやすみ系、居心地のいいフレンドのインスタンス。',
-        position: '撫でられ枠、癒やし系、ジェスチャーで返す愛玩枠。',
-        avatar: '豆アバター、デフォルメ動物、ふわふわしたマスコット系など、そこにいるだけで絵になる癒やし系・小柄アバター。',
-        rp: '無言勢やジェスチャー勢も多く、アバターの可愛さそのままの素直なリアクションで愛玩枠に収まる。',
-        friend: '頭を撫でられたり、ペンで筆談しているうちに自然とフレンドになる。',
+        name: '愛されマスコット系変な人！',
+        nameChunks: ['愛されマスコット', '系変な人！'],
+        catchcopy: 'そこに佇むだけで平和が生まれる、みんなに愛される癒やし存在。',
+        paragraphs: [
+          'そこに佇むだけで平和が生まれる、みんなに愛される癒やし存在。穏やかでマイペース、悪気も計算もゼロの平和なタイプです。自分からガンガン話題を回すわけではありませんが、ちょこんとそこにいて素直にリアクションしてくれるだけで、インスタンス全体の空気が一気に優しくなります。',
+          'チルワやおやすみ系ワールド、居心地のいいフレンドのインスタンスが定位置で、頭を撫でられたり、ペンで筆談したり、ジェスチャーでやり取りしているうちに自然とフレンドが増えています。豆アバターやデフォルメ動物、ふわふわした小柄アバターなど「そこにいるだけで絵になる」可愛らしい・面白いマスコット系を選びがちで、無言勢やジェスチャー勢とも相性抜群です。',
+          '周りからは「うちのインスタンスの守護神」「見ているだけでHPが回復する」と無条件で可愛がられています。'
+        ],
+        compatible: '熱量MAXマシンガントーク系変な人！（喋りたい人と癒やしたい人の需要と供給が完璧に一致する）',
       },
       VCXL: {
         code: 'VCXL', group: 'VC',
-        name: 'シュールな寡黙コント勢',
-        catchcopy: '会話の流れを読み、一番シュールな絵面を無言で差し込む職人',
-        personality: 'シュールな笑いと絶妙な「間」を愛する、静かなる演出家。',
-        world: 'チルワ、フレプラの隅、賑やかな雑談インスタンスの端っこ。',
-        position: '自分からは喋りかけないが、会話の流れを計算して「一番シュールになる絵面」を差し込む職人。',
-        avatar: '見た目に独特のクセがあり、無表情系・独特なシルエット・シュールな小道具の出し入れギミックなど絵面が映える改変。',
-        rp: '会話の流れに合わせて一番シュールになるポーズやアイテム出しを無言で差し込むコント職人。',
-        friend: '絶妙なタイミングのポーズや動きにツボった人から話しかけられて仲良くなる。',
+        name: 'じわじわ来る背景の刺客系変な人！',
+        nameChunks: ['じわじわ来る', '背景の刺客', '系変な人！'],
+        catchcopy: '会話の流れを読み、一番シュールな絵面をスッと差し込む職人。',
+        paragraphs: [
+          '会話の流れを読み、一番シュールな絵面をスッと差し込む職人。普段は静かに周りのやり取りを眺めていますが、頭の中では「今この角度でこれをしたら一番シュールだな」と常に構図を計算しています。言葉数ではなく、動きや「間」だけで爆笑をかっさらうタイプです。',
+          '賑やかな雑談インスタンスの端っこや鏡の後ろなどに生息し、誰かが真面目な話やボケをしている背後で、絶妙なポーズや小道具出しを無言でキメて、気づいた人から順番に笑いの渦に巻き込みます。無表情系や独特なシルエット、シュールな小道具の出し入れギミックなど「静止画でも動画でも絵面が面白い改変」を好み、フルトラや表情操作を巧みに使いこなす人も多いです。',
+          '周りからは「油断してると後ろから笑わせてくる」「センスが独特すぎてツボに入ると抜け出せない」と玄人ウケ抜群の評価を得ています。'
+        ],
+        compatible: '真顔で狂気を説く知能犯系変な人！（カオスな茶番の最強の助演になれる）',
       },
       VCXN: {
         code: 'VCXN', group: 'VC',
-        name: 'なぜかそこにいる謎の妖精',
-        catchcopy: '自分の世界に生きる、神出鬼没の天然NPC枠',
-        personality: '完全に自分の世界に住んでいる。悪気ゼロの天然不思議ちゃん。',
-        world: 'どんなワールドにも気づいたら居る（神出鬼没）。',
-        position: '話しかけると予想外のジェスチャーや反応が返ってくる謎のNPC枠。',
-        avatar: '本人の「好き」やフェチズムを純粋に突き詰めた結果、初見ではジャンルの判別がつかない唯一無二の独自改変になっている。',
-        rp: '特に演じているわけではないが、マイペースな距離感と独特な見た目が相まって、不思議なNPCのような存在感を放つ。',
-        friend: '「あの人いつも気になるな…」と観察していた人から声をかけられる。',
+        name: '神出鬼没の謎の妖精系変な人！',
+        nameChunks: ['神出鬼没の', '謎の妖精', '系変な人！'],
+        catchcopy: '自分のペースで世界を漂う、愛すべきミステリアス存在。',
+        paragraphs: [
+          '自分のペースで世界を漂う、愛すべきミステリアス存在。完全に自分の世界観とリズムで生きている天然不思議タイプで、無理に輪の中心に入ろうとはしません。気づいたらそこにいて、話しかけると予想もつかない素直な反応やジェスチャーが返ってきます。',
+          'チルワからパブリック、謎の景観ワールドまで「え、なんでここにいるの！？」という場所に神出鬼没で現れ、しばらく観察していた人から声をかけられてゆるく仲良くなることが多め。流行やウケを狙っているわけではなく、本人の「好き」やフェチズムを純粋に突き詰めた結果、初見ではジャンルの判別がつかない唯一無二の独自改変になっていることもよくあります。',
+          '周りからは「なんだか気になる不思議な人」「マイペースな空気感がクセになる」と、じわじわコアなファンがつくタイプです。'
+        ],
+        compatible: 'ポツリと迷言を落とす仙人系変な人！（言葉が少なくても不思議な波長が合ってずっと一緒にいられる）',
       },
       IAOL: {
         code: 'IAOL', group: 'IA',
-        name: '清楚の皮を被った名MC',
-        catchcopy: '綺麗な見た目とキレのあるトークで場を回す司令塔',
-        personality: '頭の回転が速く、場の空気を完璧に読んでボケもツッコミも回す。',
-        world: '飲み会インスタンス、人狼などのゲームワ、イベント主催。',
-        position: '進行役、会話のパス回し、たまに鋭い毒を吐く司令塔。',
-        avatar: '人気美少女・イケメンアバターを綺麗にまとめた王道おしゃれ改変。第一印象の「ちゃんとしてそう感」がトークの武器。',
-        rp: '空気を読んでツッコミ役にもボケ役にも回れる器用派。即興コントや茶番の進行役になりやすい。',
-        friend: 'イベントやゲームで一緒に遊んで「この人といると楽しい」と信頼される。',
+        name: 'キレキレ進行名司会系変な人！',
+        nameChunks: ['キレキレ進行', '名司会', '系変な人！'],
+        catchcopy: 'ちゃんとしてそうな見た目とキレのあるトークで場を回す司令塔。',
+        paragraphs: [
+          'ちゃんとしてそうな見た目とキレのあるトークで場を回す司令塔。頭の回転が速く、場の空気を一瞬で読み取るバランス感覚とトーク力の持ち主です。ボケにもツッコミにも回れる器用さがあり、「ちゃんとしてそう」という第一印象を活かして、たまに鋭い毒やブラックジョークを放つギャップが魅力です。',
+          '飲み会インスタンスや人狼などのゲームワールド、イベントの主催・スタッフ枠に多く、会話が途切れそうになると自然にパスを回してくれるため、初心者からもベテランからも信頼が厚いです。人気アバターを綺麗にまとめた王道おしゃれ改変やスタイリッシュ系を好み、見た目の「安心感・誠実さ」がそのままトークの武器になっています。',
+          '周りからは「この人がいると会話が絶対途切れない」「一番常識人に見えて実は一番ノリがいい」と高い評価を集めています。'
+        ],
+        compatible: '予測不能な野生のUMA系変な人！（どんなカオスなボールが飛んできても見事に打ち返せる）',
       },
       IAON: {
         code: 'IAON', group: 'IA',
-        name: '暴走するマシンガントーク勢',
-        catchcopy: '好きなことへの熱量が止まらない！愛され系話題提供マシン',
-        personality: '好きなことへの熱量が凄まじく、喋り出すと止まらない。',
-        world: '雑談ワ、趣味系イベント（音楽、車、アニメなど）。',
-        position: '話題提供マシン、熱弁枠、みんなが笑顔で聞き流す愛されボケ。',
-        avatar: '自分の好みに合ったごく普通の可愛い・かっこいいアバター。改変より「喋りやすさ・過ごしやすさ」重視で長く同じ姿を使いがち。',
-        rp: 'RPでキャラを作るより、素のテンションと好きなことへの熱量でそのまま突っ走るタイプ。',
-        friend: '共通の趣味トークで盛り上がり、気づいたら朝まで喋ってフレンドに。',
+        name: '熱量MAXマシンガントーク系変な人！',
+        nameChunks: ['熱量MAX', 'マシンガントーク', '系変な人！'],
+        catchcopy: '好きなことへの愛が止まらない、笑顔を巻き起こす話題提供マシン。',
+        paragraphs: [
+          '好きなことへの愛が止まらない、笑顔を巻き起こす話題提供マシン。自分の好きな趣味や最近の出来事に対する熱量が凄まじく、スイッチが入るとノンストップで語り尽くすエネルギッシュなタイプです。悪気ゼロの真っ直ぐなテンションに、聞いている側も思わず元気をもらってしまいます。',
+          '雑談ワールドや趣味系イベント（音楽、車、アニメ、ゲームなど）がホームグラウンド。共通の趣味を持つ人と出会った瞬間、気づけば朝の4時までノンストップで語り合ってフレンドになっていることも珍しくありません。アバターは自分の好みに合ったごく普通の可愛い・かっこいい系で、凝ったギミックよりも「喋りやすさ・過ごしやすさ」を重視して長く同じお気に入りの姿を使いがちです。',
+          '周りからは「語彙力と熱量がすごくて聞いてて飽きない」「無言の気まずさが絶対起きないから助かる」と親しまれています。'
+        ],
+        compatible: '愛されマスコット系変な人！（ニコニコ頷きながら話を聞いてくれて、一生喋っていられる）',
       },
       IAXL: {
         code: 'IAXL', group: 'IA',
-        name: '美少女の皮を被った概念テロリスト',
-        catchcopy: '清楚な見た目で謎ルールと狂気の仮説を布教する知能犯',
-        personality: '常識を疑うのが好き。変な仮説や謎の遊びを真剣にプレゼンする。',
-        world: '深夜のフレオン、チルワ（なのに全くチルさせない）。',
-        position: '謎のルールを急に導入するゲームマスター、哲学的な狂人。',
-        avatar: 'あえて儚げ・清楚・正統派な美少女（または爽やか系）アバターを選び、発言のヤバさや謎ルールの提案との「落差」を狙っている。',
-        rp: '清楚な見た目のまま真顔で狂気的な議論を始めたり、独自の謎ルールをみんなに布教したりする知能犯。',
-        friend: '謎の遊びや議論に付き合ってくれた人同士で濃い仲になる。',
+        name: '真顔で狂気を説く知能犯系変な人！',
+        nameChunks: ['真顔で狂気を説く', '知能犯', '系変な人！'],
+        catchcopy: '普通の顔して謎ルールと狂気の仮説を布教する知能犯。',
+        paragraphs: [
+          '普通の顔して謎ルールと狂気の仮説を布教する知能犯。「普通に遊ぶだけじゃ物足りない」と常識を疑い、突拍子もない仮説や謎のゲームルールを真顔でプレゼンし始める知的なカオス枠です。見た目が普通だからこそ、口から出る内容との落差で相手を混乱させるのが大好きです。',
+          '深夜のフレオンやチルワ（なのに全くチルさせない）に出没し、「今から〇〇禁止で会話しよう」「VRChatの重力ってさ…」と急に謎の議題や茶番を持ち込んで、気づけば全員を巻き込んでいます。あえて清楚・正統派・爽やか系など「まともそうなアバター」を選ぶことで、発言や提案のヤバさとのコントラストを最大化していることも多いです。',
+          '周りからは「見た目に騙された、中身が一番ヤバい」「深夜にこの人と喋ると脳がバグるけど最高に楽しい」と沼られています。'
+        ],
+        compatible: 'じわじわ来る背景の刺客系変な人！（謎ルールや茶番に一発で乗っかって最高にカオスな絵面を作ってくれる）',
       },
       IAXN: {
         code: 'IAXN', group: 'IA',
-        name: '清純系・脳内宇宙人',
-        catchcopy: '真顔で会話の軌道を宇宙に飛ばす、愛すべき天然ボマー',
-        personality: '思考回路が完全にオリジナル。突拍子もない発言を真顔で投下する。',
-        world: 'フレプラ、仲のいいグループインスタンス。',
-        position: '会話の軌道を一瞬で宇宙に飛ばす天然ボマー。',
-        avatar: 'デフォルト寄りやシンプルな普段着改変など、見た目にクセは一切ない。本人は普通に可愛いアバターを着ているだけ。',
-        rp: 'RPはほぼしない完全な素の状態なのに、ふと口から出る発言の角度が毎回斜め上すぎて場を宇宙に飛ばす。',
-        friend: '発言の面白さにツボった人が「この子の話もっと聞きたい」と沼る。',
+        name: '斜め上トークの天然ボマー系変な人！',
+        nameChunks: ['斜め上トークの', '天然ボマー', '系変な人！'],
+        catchcopy: '真顔の一言で会話の軌道を宇宙へ飛ばす、愛すべき天然ボマー。',
+        paragraphs: [
+          '真顔の一言で会話の軌道を宇宙へ飛ばす、愛すべき天然ボマー。狙ってボケているわけでも、変なキャラを演じているわけでもないのに、思考回路が完全にオリジナルな天然タイプです。本人は至って真剣に話しているのに、発想の角度が毎回斜め上すぎて周りを爆笑の渦に叩き込みます。',
+          'フレプラや仲のいいグループインスタンスで本領を発揮し、普通の雑談をしていたはずなのに、この人の「そういえばさ…」という一言をきっかけに話題が完全に宇宙の彼方へ飛んでいきます。デフォルト寄りやシンプルな普段着改変など見た目に奇をてらった要素は一切ないため、ふと飛び出す宇宙人発言の破壊力がさらに倍増します。',
+          '周りからは「頭の中どうなってるの！？」「この人の発言録をつけたいレベルで面白い」と周囲のツボを刺激しまくっています。'
+        ],
+        compatible: '的確すぎるツッコミ職人系変な人！（宇宙へ飛んだ発言を的確に言語化して笑いに変えてくれる）',
       },
       ICOL: {
         code: 'ICOL', group: 'IC',
-        name: '的確すぎる狂気のツッコミ役',
-        catchcopy: '常識人の顔をして、一番鋭い一言でオチをつけるカウンター職人',
-        personality: '普段は常識人だが、ボケに対するワードセンスと切り返しが異常に鋭い。',
-        world: 'フレプラ、飲みワ、少人数の雑談インスタンス。',
-        position: '場の秩序を守る（ふりをして一番面白いことを言う）カウンター担当。',
-        avatar: '落ち着いた色味やスタイリッシュなファッション改変など、一見すると完全に常識人・大人っぽい見た目。',
-        rp: '誰かのボケや茶番に対して、冷静なトーンで的確すぎるツッコミやメタ発言を差し込んでオチをつける。',
-        friend: 'ボケ倒すタイプのフレンドと相性抜群で、コンビのように仲良くなる。',
+        name: '的確すぎるツッコミ職人系変な人！',
+        nameChunks: ['的確すぎる', 'ツッコミ職人', '系変な人！'],
+        catchcopy: '普段は常識人、でも放つ一言のワードセンスが一番鋭いカウンター職人。',
+        paragraphs: [
+          '普段は常識人、でも放つ一言のワードセンスが一番鋭いカウンター職人。一見すると落ち着いた常識人ですが、誰かのボケや茶番に対する反応速度とワードセンスが異常に鋭いタイプです。自分から前に出るより、周りのカオスを冷静に観察して、一番面白いタイミングで的確なオチをつけることに美学を感じます。',
+          'フレプラや飲みワ、少人数の雑談インスタンスの守護神で、ボケ渋滞が起きた場を「いや情報量が多い」と一言で綺麗に整理し、全員を笑わせてくれます。落ち着いた色味や大人っぽいスタイリッシュ改変など、パッと見は完全にデキる常識人。そのクールな佇まいから繰り出される鋭いツッコミが最高に気持ちいいです。',
+          '周りからは「ワードセンスが天才」「この人がいないとボケが回収されなくて困る」と、ボケ勢から熱烈に求められています。'
+        ],
+        compatible: '盛り上げお祭り番長系変な人！ / 斜め上トークの天然ボマー系変な人！（ボケを投げてくれる相手がいればいるほど輝く）',
       },
       ICON: {
         code: 'ICON', group: 'IC',
-        name: '聞き上手なマイペース天然',
-        catchcopy: '優しい空気とふとした天然発言で、みんなを癒やす安心枠',
-        personality: '普段は大人しくて優しいが、たまに抜けた発言や行動で場を和ませる。',
-        world: 'チルワ、おやすみワ、少人数のフレオン。',
-        position: '聞き専・相槌枠、たまに飛び出す天然発言でみんなを癒やす存在。',
-        avatar: '部屋着・パジャマ・ゆるふわ系など、隣に座っていると安心する居心地のいいカジュアル改変。',
-        rp: '普段は聞き役・相槌役だが、たまに飛び出す天然発言や素直すぎる反応が周囲のツボに入る。',
-        friend: '静かに隣に座ってゆっくり話しているうちに、安心感から仲良くなる。',
+        name: '聞き上手なマイペース天然系変な人！',
+        nameChunks: ['聞き上手な', 'マイペース天然', '系変な人！'],
+        catchcopy: '優しい空気とふとした天然発言で、みんなの心を溶かす安心枠。',
+        paragraphs: [
+          '優しい空気とふとした天然発言で、みんなの心を溶かす安心枠。普段は大人しく、人の話をニコニコ聞いてくれる優しい聞き上手ですが、たまに飛び出す素直すぎるリアクションやちょっとした天然発言が破壊力抜群で、場の空気を一瞬でほっこりさせます。',
+          'チルワやおやすみワ、少人数のフレオンなど落ち着いた空間が好きで、静かに隣に座ってゆっくり話しているうちに「この人といると安心するな」と相手が心を開き、いつの間にか深い仲になっています。部屋着やパジャマ、ゆるふわ系など隣にいるとホッとする居心地のいいカジュアル改変が多く、頑張りすぎない自然体な雰囲気が魅力です。',
+          '周りからは「一緒にいると一番落ち着く」「たまに言う天然な一言が可愛すぎてずるい」と癒やし枠として愛されています。'
+        ],
+        compatible: '純粋なるネタアバ特攻隊長系変な人！（パワフルな相手をふんわり受け止めて絶妙なバランスが取れる）',
       },
       ICXL: {
         code: 'ICXL', group: 'IC',
-        name: '沼の底にいる理屈系オタク変人',
-        catchcopy: 'トリガーを引かれた瞬間、圧倒的こだわりが爆発する解説者',
-        personality: '普段は静かだが、特定のトリガーを引くと独自の理論やディープな性癖・こだわりが爆発する。',
-        world: 'チルワの端、技術系・作業系インスタンス、深夜のフレオン。',
-        position: '普段は背景、話題が刺さった瞬間だけ最強の解説者・狂人になる。',
-        avatar: 'パッと見は普通のおしゃれ改変だが、よく見ると表情の微調整、衣装の質感、シェーダーなど「見えない細部」に異常なこだわりがある。',
-        rp: '普段は静かだが、自分の専門分野や推し設定の話になった瞬間だけ早口で語り出す（設定ガチ勢のRPを裏で組んでいることも）。',
-        friend: 'たまたま深い趣味の話が噛み合い、そこから一気に距離が縮まる。',
+        name: '沼の底にいる独自理論系変な人！',
+        nameChunks: ['沼の底にいる', '独自理論', '系変な人！'],
+        catchcopy: '普段は静か、でも推しとこだわりのトリガーを引かれた瞬間、最強の解説者になるタイプ。',
+        paragraphs: [
+          '普段は静か、でも推しとこだわりのトリガーを引かれた瞬間、最強の解説者になるタイプ。ふだんは輪の端で静かに話を聞いている落ち着いた存在ですが、自分の専門分野・好きな作品・改変技術・独自の理論など「特定のトリガー」が引かれた瞬間、圧倒的な知識量と熱量で早口解説モードに突入します。',
+          'チルワの端や技術系・作業系インスタンス、深夜の少人数フレオンによくおり、たまたま深い趣味の話が噛み合った相手とは初対面でも一気に距離が縮まって一生のフレンドになります。アバターはパッと見は普通のおしゃれ改変ですが、よく見ると表情の微調整や衣装の質感、シェーダーや最適化など「気づく人にしか気づかない細部」に異常なこだわりを注ぎ込んでいます。',
+          '周りからは「普段静かなのに好きな話になったときの目の輝きがすごい」「知識が深すぎて話聞いてると面白い」と一目置かれています。'
+        ],
+        compatible: '確信犯の常識バグらせ系変な人！（お互いのこだわりや裏設定をディープに語り合える）',
       },
       ICXN: {
         code: 'ICXN', group: 'IC',
-        name: '静かなる深海魚',
-        catchcopy: '鏡の前で静かに佇み、振られたときだけ迷言を残す仙人枠',
-        personality: '感情や思考が読めない。何気ない一言が毎回斜め上すぎて周囲を困惑させる。',
-        world: 'フレオン、静かな景観ワールド、人の少ないチルワ。',
-        position: '鏡の前でじっとしていて、振られたときにだけ名言（迷言）を残す仙人枠。',
-        avatar: '雰囲気のある落ち着いたアバター。奇をてらった要素はなく、景観ワールドや鏡の前に静かに溶け込んでいる。',
-        rp: '演じることなく自然体で佇んでいるが、話を振られたときにだけ予想外の視点から名言（迷言）をポロッと落とす。',
-        friend: '「この人、何考えてるんだろう…」と興味を持たれ、じわじわと仲良くなる。',
+        name: 'ポツリと迷言を落とす仙人系変な人！',
+        nameChunks: ['ポツリと迷言を落とす', '仙人', '系変な人！'],
+        catchcopy: '鏡の前で静かに佇み、振られたときだけ斜め上の名言（迷言）を残す仙人枠。',
+        paragraphs: [
+          '鏡の前で静かに佇み、振られたときだけ斜め上の名言（迷言）を残す仙人枠。感情や思考がパッと見では読めない、静かでマイペースなスルメタイプです。自分から話題を広げることは少ないですが、いざ話を振られると、誰も思いつかないような独特の視点から核心を突く名言（あるいは謎の迷言）をポツリと落として去っていきます。',
+          'フレオンや静かな景観ワールド、人の少ないチルワで鏡の前や景色をぼーっと眺めていることが多く、「この人、今何考えてるんだろう…」と気になった人から話しかけられ、じわじわと中毒性のある仲になります。雰囲気のある落ち着いたアバターや、ワールドの景観にスッと馴染む自然体なスタイルで、奇をてらっていないのに独特の存在感と余韻を残します。',
+          '周りからは「何を考えてるかわからないけど、そこが面白い」「たまに放つ一言が深すぎて忘れられない」とコアなファンが多いタイプです。'
+        ],
+        compatible: '神出鬼没の謎の妖精系変な人！（無理に喋らなくても心地いい、独特の静かな空気感を共有できる）',
       },
     };
 
-    // 3. 変な人CAFE サンプルキャストデータ（静止画ベース・動画なし）
+    // 3. 変な人CAFE サンプルキャストデータ
     const CAFE_CASTS = {
       VAOL: { name: 'マツリ（サンプル）', initial: '祭', comment: '季節ギミックを仕込んでお待ちしています！一緒にカフェを盛り上げましょう！' },
       VCXL: { name: 'カモク（サンプル）', initial: '黙', comment: 'カフェの隅で絶妙なポーズを構えています。見つけたらぜひツッコんでください。' },
@@ -978,24 +1126,27 @@
       ICOL: { name: 'ツッコミ（サンプル）', initial: '鋭', comment: '個性的なキャストばかりなので、ツッコミ仲間が増えてくれると嬉しいです！' },
     };
 
-    // 4. シークレットタイプ（全19問すべて「どちらでもない（0）」を選んだ場合のみ出現）
+    // 4. シークレットタイプ（全17問すべて「どちらでもない（0）」を選んだ場合のみ出現）
     const SECRET_TYPE = {
       code: 'ZERO',
       group: 'SECRET',
       name: 'まとも過ぎて逆に変な人',
-      catchcopy: '狂気すら感じる圧倒的バランス感覚。VRCという魔境において、完全に普通であることはもはや最大の異常性である。',
-      personality: '全19問すべてで真ん中を選び抜いた、奇跡の平衡感覚の持ち主。偏りゼロの完璧な中立さは、クセの強い住人だらけのVRChatでは逆に一番異質で底が知れない存在として一目置かれます。',
-      world: 'パブリックでもフレオンでも、どんなワールドにも波風立てず自然に溶け込む。なのに気づくと「一番ミステリアスな人」として記憶に残っている。',
-      position: 'ボケもツッコミも程よくこなし、場の空気を読み切る絶対的バランサー。あまりのまともさに、周囲の変人たちが「この人の本性は一体どこに…？」と勝手にザワつき始める。',
-      avatar: '派手すぎず地味すぎず、破綻のない絶妙なバランス感覚。変人たちの輪の中で一番浮き彫りになる希少種。',
-      rp: 'RPもノリもそつなく合わせられる器用さゆえに、かえって「底が知れない」と周囲から一目置かれる。',
-      friend: '「こんなにまともな人、VRCに実在したんだ…」と感動した変人たちから、貴重な常識人枠・鑑賞対象としてフレンド申請が飛んでくる。',
+      nameChunks: ['まとも過ぎて', '逆に変な人'],
+      catchcopy: '狂気すら感じる圧倒的バランス感覚の持ち主。VRCという魔境において、完全に普通であることはもはや最大の異常性である。',
+      paragraphs: [
+        '狂気すら感じる圧倒的バランス感覚の持ち主。VRCという魔境において、完全に普通であることはもはや最大の異常性です。全17問すべてで真ん中を選び抜いた奇跡の平衡感覚と偏りゼロの中立さは、クセの強い住人だらけのVRChatでは逆に一番異質で底が知れない存在として一目置かれます。',
+        'パブリックでもフレオンでも、どんなワールドにも波風立てず自然に溶け込むのに、気づくと「一番ミステリアスな人」として記憶に残っています。アバターも派手すぎず地味すぎず破綻のない絶妙なバランス感覚で、RPもノリもそつなく合わせられる器用さゆえに、変人たちの輪の中で逆に浮き彫りになる希少種です。',
+        '周りからは「こんなにまともな人、VRCに実在したんだ…」「逆に本性が一番読めない」と、貴重な常識人枠として注目されています。'
+      ],
+      compatible: '全16タイプの変な人たち（どんな個性の持ち主とも絶妙な距離感で仲良くなれる）',
     };
 
     const SECRET_GROUP = {
-      name: '★ SECRET TYPE ★',
-      subtitle: '全19問すべて中立を選び抜いた奇跡の平衡感覚',
-      accent: '#C59B27',
+      name: '★ シークレットタイプ ★',
+      shortName: 'シークレット',
+      axisLabel: '完全中立',
+      subtitle: '全17問すべて中立を選び抜いた奇跡の平衡感覚',
+      accent: '#b08d42',
     };
 
     /* =========================================================================
@@ -1013,6 +1164,28 @@
     let customTitleLogoImg = null;
     let toastTimer = null;
 
+    // 意味の切れ目で自然に改行させるHTML生成（Web画面用）
+    function formatTypeNameHtml(typeData) {
+      const chunks = typeData.nameChunks || [typeData.name];
+      return chunks.map(ch => `<span class="phrase">${escapeHtml(ch)}</span>`).join('');
+    }
+
+    // 診断結果用：意味の切れ目を保ちつつ、1文字ずつ徐々に浮かび上がるHTML生成
+    function formatTypeNameRevealHtml(typeData) {
+      const chunks = typeData.nameChunks || [typeData.name];
+      let charIndex = 0;
+      const baseDelayMs = 260;
+      const stepDelayMs = 55;
+      return chunks.map(ch => {
+        const charsHtml = Array.from(ch).map(c => {
+          const delay = baseDelayMs + charIndex * stepDelayMs;
+          charIndex++;
+          return `<span class="reveal-char" style="animation-delay: ${delay}ms;">${escapeHtml(c)}</span>`;
+        }).join('');
+        return `<span class="phrase">${charsHtml}</span>`;
+      }).join('');
+    }
+
     // 初期化処理
     window.addEventListener('DOMContentLoaded', () => {
       initBrandingImages();
@@ -1023,37 +1196,36 @@
 
     // イベントリスナー登録
     function bindEvents() {
-      // 制作者用パネルの表示切り替え
       const creatorPanel = document.getElementById('creator-uploader-panel');
       if (creatorPanel && !SITE_CONFIG.showCreatorUploader) {
         creatorPanel.classList.add('hidden');
       }
 
-      // 上の「変」アイコン画像アップロード
+      // 上の「変」アイコン画像アップロード（localStorage保存＆サイト全体反映）
       const brandInput = document.getElementById('brand-icon-input');
       if (brandInput) {
         brandInput.addEventListener('change', (e) => {
-          handleImageFile(e.target.files[0], (img) => {
+          handleImageFile(e.target.files[0], (img, dataUrl) => {
             customBrandIconImg = img;
-            renderBrandIcons();
+            safeSaveStorage(STORAGE_KEY_ICON, dataUrl);
+            applyBrandIconEverywhere();
             document.getElementById('brand-icon-reset').classList.remove('hidden');
-            if (currentResult) drawResultCardCanvas();
-            showToast('上の「変」アイコン画像を反映しました');
+            showToast('「変」アイコンをサイト全体に反映しました');
           });
           e.target.value = '';
         });
       }
 
-      // タイトル「変な人」ロゴ画像アップロード
+      // タイトル「変な人」ロゴ画像アップロード（localStorage保存＆サイト全体反映）
       const logoInput = document.getElementById('title-logo-input');
       if (logoInput) {
         logoInput.addEventListener('change', (e) => {
-          handleImageFile(e.target.files[0], (img) => {
+          handleImageFile(e.target.files[0], (img, dataUrl) => {
             customTitleLogoImg = img;
-            renderTitleLogo();
+            safeSaveStorage(STORAGE_KEY_LOGO, dataUrl);
+            applyTitleLogoEverywhere();
             document.getElementById('title-logo-reset').classList.remove('hidden');
-            if (currentResult) drawResultCardCanvas();
-            showToast('タイトル「変な人」ロゴ画像を反映しました');
+            showToast('タイトルロゴをサイト全体に反映しました');
           });
           e.target.value = '';
         });
@@ -1063,9 +1235,14 @@
       const avatarInput = document.getElementById('avatar-upload');
       if (avatarInput) {
         avatarInput.addEventListener('change', (e) => {
-          handleImageFile(e.target.files[0], (img) => {
+          const file = e.target.files[0];
+          handleImageFile(file, (img) => {
             uploadedAvatarImg = img;
             document.getElementById('avatar-reset-btn').classList.remove('hidden');
+            const titleEl = document.getElementById('avatar-upload-title');
+            const subEl = document.getElementById('avatar-upload-sub');
+            if (titleEl) titleEl.textContent = '✔ アバター写真を合成しました！（押して変更）';
+            if (subEl && file) subEl.textContent = `選択中の画像：${file.name}`;
             drawResultCardCanvas();
             showToast('アバター写真をカードに合成しました！');
           });
@@ -1085,43 +1262,101 @@
       }
     }
 
+    function safeSaveStorage(key, val) {
+      try {
+        localStorage.setItem(key, val);
+      } catch (err) {
+        // 容量超過やプライベートモード時はメモリ内のみで反映
+      }
+    }
+
+    function safeGetStorage(key) {
+      try {
+        return localStorage.getItem(key);
+      } catch (err) {
+        return null;
+      }
+    }
+
+    function safeRemoveStorage(key) {
+      try {
+        localStorage.removeItem(key);
+      } catch (err) {}
+    }
+
     // ローカル画像ファイル読み込みユーティリティ
     function handleImageFile(file, callback) {
       if (!file) return;
       const reader = new FileReader();
       reader.onload = (ev) => {
+        const dataUrl = ev.target.result;
         const img = new Image();
-        img.onload = () => callback(img);
+        img.onload = () => callback(img, dataUrl);
         img.onerror = () => showToast('画像の読み込みに失敗しました');
-        img.src = ev.target.result;
+        img.src = dataUrl;
       };
       reader.readAsDataURL(file);
     }
 
-    // SITE_CONFIG からの初期画像ロード
+    // SITE_CONFIG および localStorage からの初期画像ロード
     function initBrandingImages() {
-      if (SITE_CONFIG.brandIconUrl) {
+      const savedIcon = safeGetStorage(STORAGE_KEY_ICON);
+      const savedLogo = safeGetStorage(STORAGE_KEY_LOGO);
+
+      const iconSrc = savedIcon || SITE_CONFIG.brandIconUrl;
+      if (iconSrc) {
         const img = new Image();
-        img.crossOrigin = 'anonymous';
+        if (!savedIcon) img.crossOrigin = 'anonymous';
         img.onload = () => {
           customBrandIconImg = img;
-          renderBrandIcons();
-          if (currentResult) drawResultCardCanvas();
+          applyBrandIconEverywhere();
+          if (savedIcon) document.getElementById('brand-icon-reset').classList.remove('hidden');
         };
-        img.src = SITE_CONFIG.brandIconUrl;
+        img.src = iconSrc;
       }
-      if (SITE_CONFIG.titleLogoUrl) {
+
+      const logoSrc = savedLogo || SITE_CONFIG.titleLogoUrl;
+      if (logoSrc) {
         const img = new Image();
-        img.crossOrigin = 'anonymous';
+        if (!savedLogo) img.crossOrigin = 'anonymous';
         img.onload = () => {
           customTitleLogoImg = img;
-          renderTitleLogo();
-          if (currentResult) drawResultCardCanvas();
+          applyTitleLogoEverywhere();
+          if (savedLogo) document.getElementById('title-logo-reset').classList.remove('hidden');
         };
-        img.src = SITE_CONFIG.titleLogoUrl;
+        img.src = logoSrc;
       }
+
       renderBrandIcons();
       renderTitleLogo();
+    }
+
+    // アイコンをサイト全体（ヘッダー・トップ・ファビコン・Canvas）へ反映
+    function applyBrandIconEverywhere() {
+      renderBrandIcons();
+      updateFavicon(customBrandIconImg ? customBrandIconImg.src : null);
+      if (currentResult) drawResultCardCanvas();
+    }
+
+    // タイトルロゴをサイト全体（ヘッダー・トップ・Canvas）へ反映
+    function applyTitleLogoEverywhere() {
+      renderTitleLogo();
+      if (currentResult) drawResultCardCanvas();
+    }
+
+    // ファビコン更新
+    function updateFavicon(dataUrl) {
+      let link = document.querySelector("link[rel~='icon']");
+      if (!link) {
+        link = document.createElement('link');
+        link.rel = 'icon';
+        document.head.appendChild(link);
+      }
+      if (dataUrl) {
+        link.href = dataUrl;
+      } else {
+        link.remove();
+      }
     }
 
     // ヘッダー＆トップ画面の「変」アイコン描画
@@ -1134,40 +1369,59 @@
         headerSlot.innerHTML = `<img src="${customBrandIconImg.src}" alt="変な人アイコン" class="w-full h-full object-cover" />`;
         topSlot.innerHTML = `<img src="${customBrandIconImg.src}" alt="変な人アイコン" class="w-full h-full object-cover" />`;
       } else {
-        headerSlot.innerHTML = `<span class="text-[#f3dc91] font-bold text-base leading-none">変</span>`;
-        topSlot.innerHTML = `<span class="text-gold-foil-light font-extrabold text-3xl sm:text-4xl leading-none select-none">変</span>`;
+        headerSlot.innerHTML = `<span class="text-[#dfc583] font-bold text-base leading-none">変</span>`;
+        topSlot.innerHTML = `<span class="text-[#dfc583] font-black text-3xl sm:text-4xl leading-none select-none">変</span>`;
       }
     }
 
-    // トップ画面のタイトル「変な人」ロゴ描画
+    // ヘッダー＆トップ画面のタイトル「変な人」ロゴ描画
     function renderTitleLogo() {
       const slot = document.getElementById('title-logo-slot');
-      if (!slot) return;
+      const headerTitle = document.getElementById('header-title-slot');
 
-      if (customTitleLogoImg) {
-        slot.innerHTML = `<img src="${customTitleLogoImg.src}" alt="変な人ロゴ" class="max-h-16 sm:max-h-24 w-auto object-contain drop-shadow" />`;
-      } else {
-        slot.innerHTML = `
-          <span class="inline-block px-5 py-1.5 sm:px-7 sm:py-2 rounded-2xl bg-[#161415] border-2 border-[#b88a28] text-gold-foil-light text-3xl sm:text-5xl font-extrabold tracking-[0.18em] shadow-md">
-            変な人
-          </span>
-        `;
+      if (slot) {
+        if (customTitleLogoImg) {
+          slot.innerHTML = `<img src="${customTitleLogoImg.src}" alt="変な人ロゴ" class="max-h-16 sm:max-h-24 w-auto object-contain" />`;
+        } else {
+          slot.innerHTML = `
+            <span class="inline-block px-5 py-1.5 sm:px-7 sm:py-2 bg-[#141213] border-2 border-[#b08d42] text-[#f8f5ef] text-3xl sm:text-5xl font-black tracking-[0.06em]">
+              変な人
+            </span>
+          `;
+        }
+      }
+
+      if (headerTitle) {
+        if (customTitleLogoImg) {
+          headerTitle.innerHTML = `
+            <div class="flex items-center gap-1.5">
+              <img src="${customTitleLogoImg.src}" alt="変な人" class="h-6 sm:h-7 w-auto object-contain" />
+              <span class="font-bold text-sm sm:text-base text-[#f8f5ef] leading-none">診断</span>
+            </div>
+            <div class="font-display text-[9px] tracking-[0.12em] text-[#dfc583] uppercase mt-0.5">Presented by 変な人CAFE</div>
+          `;
+        } else {
+          headerTitle.innerHTML = `
+            <div class="font-bold text-sm sm:text-base text-[#f8f5ef] leading-tight">VRC 変な人診断</div>
+            <div class="font-display text-[10px] tracking-[0.12em] text-[#dfc583] uppercase">Presented by 変な人CAFE</div>
+          `;
+        }
       }
     }
 
     function resetBrandIcon() {
       customBrandIconImg = null;
+      safeRemoveStorage(STORAGE_KEY_ICON);
       document.getElementById('brand-icon-reset').classList.add('hidden');
-      renderBrandIcons();
-      if (currentResult) drawResultCardCanvas();
+      applyBrandIconEverywhere();
       showToast('「変」アイコンをデフォルトに戻しました');
     }
 
     function resetTitleLogo() {
       customTitleLogoImg = null;
+      safeRemoveStorage(STORAGE_KEY_LOGO);
       document.getElementById('title-logo-reset').classList.add('hidden');
-      renderTitleLogo();
-      if (currentResult) drawResultCardCanvas();
+      applyTitleLogoEverywhere();
       showToast('「変な人」ロゴをデフォルトに戻しました');
     }
 
@@ -1176,6 +1430,10 @@
       const input = document.getElementById('avatar-upload');
       if (input) input.value = '';
       document.getElementById('avatar-reset-btn').classList.add('hidden');
+      const titleEl = document.getElementById('avatar-upload-title');
+      const subEl = document.getElementById('avatar-upload-sub');
+      if (titleEl) titleEl.textContent = 'ここを押してアバター写真を選ぶ';
+      if (subEl) subEl.innerHTML = '<span class="phrase">選んだ瞬間に上の結果カードへ自動で合成されます</span><span class="phrase">（PNG / JPG対応）</span>';
       drawResultCardCanvas();
       showToast('アバター写真をリセットしました');
     }
@@ -1198,7 +1456,7 @@
       answers = new Array(QUESTIONS.length).fill(null);
 
       const userLabel = document.getElementById('quiz-user-label');
-      userLabel.innerHTML = `<span class="w-2 h-2 rounded-full bg-[#840511]"></span><span>${escapeHtml(userName)} さんの診断</span>`;
+      userLabel.innerHTML = `<span class="w-1.5 h-1.5 bg-[#840511]"></span><span>${escapeHtml(userName)} さんの診断</span>`;
 
       renderQuestion();
       showScreen('quiz');
@@ -1225,7 +1483,6 @@
       document.getElementById('quiz-question-text').textContent = q.text;
       document.getElementById('btn-prev').disabled = currentQuestionIndex === 0;
 
-      // カード切替アニメーション
       const card = document.getElementById('quiz-card');
       card.classList.remove('animate-slide-up');
       void card.offsetWidth;
@@ -1253,6 +1510,7 @@
 
     // スコア計算＆結果画面へ
     function calculateAndShowResult() {
+      // 全17問すべて「どちらでもない(0)」の場合はシークレット発動
       const isAllMiddle = answers.length === QUESTIONS.length && answers.every(v => v === 0);
 
       const scores = { VI: 0, AC: 0, OX: 0, LN: 0, PF: 0 };
@@ -1281,6 +1539,7 @@
         currentResult = {
           code4: 'ZERO',
           suffix: '0',
+          suffixLabel: '完全中立型',
           fullCode: 'ZERO-0',
           typeData: SECRET_TYPE,
           groupData: SECRET_GROUP,
@@ -1294,13 +1553,16 @@
           (scores.OX >= 0 ? 'O' : 'X') +
           (scores.LN >= 0 ? 'L' : 'N');
 
-        const suffix = scores.PF >= 0 ? 'P' : 'F';
+        // 軸5（Q17）：真ん中(0)を選んだ場合は「フレプラ解放型(-F)」にするため > 0 判定
+        const suffix = scores.PF > 0 ? 'P' : 'F';
+        const suffixLabel = suffix === 'P' ? 'パブリック全開型' : 'フレプラ解放型';
         const typeData = TYPES[code4];
         const groupData = GROUPS[typeData.group];
 
         currentResult = {
           code4,
           suffix,
+          suffixLabel,
           fullCode: `${code4}-${suffix}`,
           typeData,
           groupData,
@@ -1311,18 +1573,32 @@
 
       document.getElementById('result-vrc-name').value = userName === '名無しの変人' ? '' : userName;
       document.getElementById('res-heading-name').textContent = userName;
+      document.getElementById('res-code-corner').textContent = `CODE: ${currentResult.fullCode}`;
+      document.getElementById('res-detail-code-sub').textContent = `CODE: ${currentResult.fullCode}`;
 
       const groupBadgeEl = document.getElementById('res-group-badge');
+      const suffixBadgeEl = document.getElementById('res-suffix-badge');
+      const plaqueEl = document.getElementById('res-type-plaque');
+
       if (currentResult.isSecret) {
-        groupBadgeEl.className = 'inline-flex items-center gap-2 px-5 py-1.5 rounded-full bg-gradient-to-r from-[#161415] via-[#3d2d0d] to-[#161415] border-2 border-[#f3dc91] text-[#f3dc91] text-xs font-extrabold tracking-[0.2em] mb-3 shadow-md';
-        groupBadgeEl.innerHTML = `<span>★ SECRET ★</span>`;
+        groupBadgeEl.className = 'inline-flex items-center px-4 py-1 bg-[#141213] border border-[#dfc583] text-[#dfc583] text-xs font-extrabold';
+        groupBadgeEl.textContent = '★ SECRET TYPE ★';
+        suffixBadgeEl.className = 'inline-flex items-center px-3 py-1 bg-[#840511] text-[#f8f5ef] text-xs font-bold';
+        suffixBadgeEl.textContent = '完全中立型';
+        plaqueEl.classList.add('is-secret');
       } else {
-        groupBadgeEl.className = 'inline-flex items-center gap-2 px-4 py-1 rounded-full bg-[#161415] border border-[#b88a28] text-[#f3dc91] text-xs font-bold tracking-wider mb-3';
-        groupBadgeEl.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-[#f3dc91]"></span><span>${currentResult.groupData.name}</span>`;
+        groupBadgeEl.className = 'inline-flex items-center px-3.5 py-1 bg-[#141213] text-[#dfc583] text-xs font-bold';
+        groupBadgeEl.textContent = currentResult.groupData.name;
+        suffixBadgeEl.className = 'inline-flex items-center px-3 py-1 bg-[#f8f5ef] border border-[#840511] text-[#840511] text-xs font-bold';
+        suffixBadgeEl.textContent = currentResult.suffixLabel;
+        plaqueEl.classList.remove('is-secret');
       }
 
-      document.getElementById('res-code-text').textContent = currentResult.fullCode;
-      document.getElementById('res-type-name').textContent = currentResult.typeData.name;
+      // プレート＆文字が徐々に浮かび上がるアニメーションを再発火
+      plaqueEl.classList.remove('plaque-animate');
+      void plaqueEl.offsetWidth;
+      plaqueEl.classList.add('plaque-animate');
+      document.getElementById('res-type-name').innerHTML = formatTypeNameRevealHtml(currentResult.typeData);
       document.getElementById('res-catchcopy').textContent = currentResult.typeData.catchcopy;
 
       renderResultDetails();
@@ -1339,97 +1615,86 @@
     function renderResultDetails() {
       const { code4, typeData, percentages, isSecret } = currentResult;
 
-      // 5軸ゲージ（左優勢＝左端から金色 / 右優勢＝右端から深紅 / 中央50%目盛り線）
+      // 5軸ゲージ（左優勢＝左端から金色 / 右優勢＝右端から深紅 / PFの50%はフレプラ優勢として右から深紅）
       document.getElementById('res-gauges').innerHTML = AXES.map(ax => {
         const p = percentages[ax.key];
-        const isLeft = p.left >= 50;
+        const isPFNeutralRight = (!isSecret && ax.key === 'PF' && p.left === 50);
+        const isLeft = isPFNeutralRight ? false : (p.left >= 50);
         const barWidth = isLeft ? p.left : p.right;
-        const barClass = isLeft ? 'bar-gold-metallic left-0' : 'bar-crimson-metallic right-0';
+        const barClass = isLeft ? 'bar-gold-left left-0' : 'bar-crimson-right right-0';
         const centerLineClass = isSecret
-          ? 'w-[4px] bg-[#f3dc91] shadow-[0_0_8px_rgba(197,155,39,0.95)]'
-          : 'w-[2px] bg-[#161415]/30';
+          ? 'w-[4px] bg-[#dfc583]'
+          : 'w-[2px] bg-[#141213]/35';
+
         return `
           <div>
-            <div class="flex items-center justify-between text-xs sm:text-sm mb-2 tracking-wider">
-              <span class="${isLeft ? 'text-[#9A7214] font-extrabold' : 'text-[#2b2427]/55 font-semibold'}">
-                ${ax.left.label} (${ax.left.code}) <span class="font-display ml-1 text-sm sm:text-base">${p.left}%</span>
+            <div class="flex items-center justify-between text-xs sm:text-sm mb-1.5">
+              <span class="${isLeft ? 'text-[#856422] font-extrabold' : 'text-[#2b2427]/55 font-medium'}">
+                ${ax.left.label} <span class="font-display ml-1 text-sm sm:text-base">${p.left}%</span>
               </span>
-              <span class="${isSecret ? 'text-[#9A7214] font-extrabold' : (!isLeft ? 'text-[#840511] font-extrabold' : 'text-[#2b2427]/55 font-semibold')}">
-                <span class="font-display mr-1 text-sm sm:text-base">${p.right}%</span> ${ax.right.label} (${ax.right.code})
+              <span class="${isSecret ? 'text-[#856422] font-extrabold' : (!isLeft ? 'text-[#840511] font-extrabold' : 'text-[#2b2427]/55 font-medium')}">
+                <span class="font-display mr-1 text-sm sm:text-base">${p.right}%</span> ${ax.right.label}
               </span>
             </div>
-            <div class="relative w-full h-5 bg-[#EDEAE2] border border-[#b88a28]/45 rounded-full overflow-hidden shadow-inner">
-              <!-- スコアの棒（左優勢は左から金色、右優勢は右から深紅） -->
-              <div style="width: ${barWidth}%;" class="absolute top-0 bottom-0 ${barClass} rounded-full transition-all duration-500"></div>
-              <!-- 中央（50%位置）の目盛り線 -->
+            <div class="relative w-full h-4 bg-[#ece6da] border border-[#141213]/25 overflow-hidden">
+              <div style="width: ${barWidth}%;" class="absolute top-0 bottom-0 ${barClass} transition-all duration-500"></div>
               <div class="absolute top-0 bottom-0 left-1/2 -translate-x-1/2 ${centerLineClass} pointer-events-none z-10"></div>
             </div>
           </div>
         `;
       }).join('');
 
-      // 詳細解説カード
-      const detailItems = [
-        { label: '性格・特徴', text: typeData.personality },
-        { label: 'よくいるワールド・場所', text: typeData.world },
-        { label: 'コミュニケーションでの立ち位置', text: typeData.position },
-        { label: 'アバター・改変の方向性', text: typeData.avatar },
-        { label: 'RP（ロールプレイ）の傾向', text: typeData.rp },
-        { label: 'フレンドを作るきっかけ', text: typeData.friend },
-      ];
+      // カテゴリー分けなしの3段落解説
+      document.getElementById('res-description-body').innerHTML = typeData.paragraphs
+        .map(p => `<p>${escapeHtml(p)}</p>`)
+        .join('');
 
-      document.getElementById('res-details-grid').innerHTML = detailItems.map(item => `
-        <div class="bg-[#faf6f0] border border-[#b88a28]/45 rounded-2xl p-4">
-          <div class="text-xs font-extrabold text-[#840511] tracking-wider mb-1.5 flex items-center gap-1.5">
-            <span class="w-1.5 h-1.5 rounded-full bg-[#b88a28]"></span>
-            <span>${item.label}</span>
-          </div>
-          <p class="text-xs sm:text-sm text-[#161415] leading-relaxed">${item.text}</p>
-        </div>
-      `).join('');
+      // 相性のいいタイプ
+      document.getElementById('res-compatible-text').textContent = typeData.compatible;
 
       // 変な人CAFE紹介セクション
-      renderCafeSection(code4, typeData.group, typeData.name);
+      renderCafeSection(code4, typeData);
     }
 
     // 変な人CAFE キャスト紹介セクション
-    function renderCafeSection(code4, groupKey, typeName) {
+    function renderCafeSection(code4, typeData) {
       const titleEl = document.getElementById('cafe-section-title');
       const castArea = document.getElementById('cafe-cast-area');
 
       if (currentResult && currentResult.isSecret) {
-        titleEl.textContent = '★ 隠しタイプ『まとも過ぎて逆に変な人』を発見！ ★';
+        titleEl.innerHTML = '<span class="phrase">★ 隠しタイプ</span><span class="phrase">『まとも過ぎて逆に変な人』を発見！ ★</span>';
         castArea.innerHTML = `
-          <div class="p-5 rounded-2xl bg-gradient-to-br from-[#840511]/70 via-[#2b1e0a]/80 to-[#161415]/90 border-2 border-[#f3dc91] text-[#f3dc91] text-sm sm:text-base leading-relaxed shadow-lg">
+          <div class="p-5 bg-[#1e1a1c] border border-[#dfc583] text-[#f8f5ef] text-sm sm:text-base leading-relaxed">
             もはやVRC界の絶滅危惧種レベル！？<br />
-            変人だらけの『変な人CAFE』に、ぜひ貴重な<strong>“まとも枠”兼・観察者</strong>として遊びに来てください！
+            変人だらけの『変な人CAFE』に、ぜひ貴重な<strong class="text-[#dfc583]">“まとも枠”兼・観察者</strong>として遊びに来てください！
           </div>
         `;
         return;
       }
 
       const matchedCast = CAFE_CASTS[code4];
+      const formattedName = formatTypeNameHtml(typeData);
       if (matchedCast) {
-        titleEl.textContent = `あなたと同じ『${typeName}』の人が、変な人CAFEにいます！`;
+        titleEl.innerHTML = `<span class="phrase">あなたと同じ『${formattedName}』の人が、</span><span class="phrase">変な人CAFEにいます！</span>`;
         castArea.innerHTML = `
-          <div class="flex flex-col sm:flex-row items-start sm:items-center gap-4 p-4 sm:p-5 rounded-2xl bg-[#120e10]/70 border border-[#f3dc91]/55">
-            <div class="w-16 h-16 rounded-full bg-gradient-to-br from-[#840511] to-[#5e030c] border-2 border-[#f3dc91] flex items-center justify-center shrink-0 shadow-md">
-              <span class="text-2xl font-extrabold text-[#f3dc91]">${escapeHtml(matchedCast.initial)}</span>
+          <div class="flex flex-col sm:flex-row items-start sm:items-center gap-4 p-4 sm:p-5 bg-[#1e1a1c] border border-[#b08d42]/65">
+            <div class="w-14 h-14 rounded-full bg-[#840511] border-2 border-[#dfc583] flex items-center justify-center shrink-0">
+              <span class="text-xl font-extrabold text-[#dfc583]">${escapeHtml(matchedCast.initial)}</span>
             </div>
             <div class="space-y-1">
               <div class="flex flex-wrap items-center gap-2">
-                <span class="font-bold text-base sm:text-lg text-[#f3dc91]">${escapeHtml(matchedCast.name)}</span>
-                <span class="px-2.5 py-0.5 rounded-full bg-[#840511] border border-[#b88a28] text-[11px] font-display text-[#f3dc91]">${code4}</span>
+                <span class="font-bold text-base sm:text-lg text-[#dfc583]">${escapeHtml(matchedCast.name)}</span>
+                <span class="font-display text-[10px] text-[#f8f5ef]/60">${code4}</span>
               </div>
-              <p class="text-xs sm:text-sm text-[#faf6f0]/90 leading-relaxed">「${escapeHtml(matchedCast.comment)}」</p>
+              <p class="text-xs sm:text-sm text-[#f8f5ef]/90 leading-relaxed">「${escapeHtml(matchedCast.comment)}」</p>
             </div>
           </div>
         `;
       } else {
-        titleEl.textContent = `『${typeName}』のキャストはまだいません！`;
+        titleEl.innerHTML = `<span class="phrase">『${formattedName}』のキャストは</span><span class="phrase">まだいません！</span>`;
         castArea.innerHTML = `
-          <div class="p-4 sm:p-5 rounded-2xl bg-[#120e10]/70 border border-[#b88a28]/60 text-xs sm:text-sm text-[#faf6f0]/90 leading-relaxed">
-            実は現在、変な人CAFEに <strong class="text-[#f3dc91]">${code4}（${escapeHtml(typeName)}）</strong> のキャストはまだ在籍していません！<br />
+          <div class="p-4 sm:p-5 bg-[#1e1a1c] border border-[#b08d42]/60 text-xs sm:text-sm text-[#f8f5ef]/90 leading-relaxed">
+            実は現在、変な人CAFEに <strong class="text-[#dfc583]">${formattedName}</strong> のキャストはまだ在籍していません！<br />
             かなりのレア人材です。ぜひ変な人CAFEに遊びに来て、第1号としてあなたの個性を披露してください！
           </div>
         `;
@@ -1445,48 +1710,35 @@
       const W = 1200;
       const H = 900;
 
-      const { fullCode, suffix, typeData, percentages } = currentResult;
+      const { fullCode, suffixLabel, typeData, groupData, percentages, isSecret } = currentResult;
 
-      // 1. 背景（アイボリー白）
-      ctx.fillStyle = '#faf6f0';
+      // 1. 背景（辞書の紙面アイボリー）
+      ctx.fillStyle = '#f8f5ef';
       ctx.fillRect(0, 0, W, H);
 
-      // 微細ドット模様
-      ctx.fillStyle = 'rgba(22, 20, 21, 0.04)';
-      for (let x = 20; x < W; x += 28) {
-        for (let y = 130; y < H - 20; y += 28) {
-          ctx.beginPath();
-          ctx.arc(x, y, 1.2, 0, Math.PI * 2);
-          ctx.fill();
-        }
-      }
+      // 2. 外枠（漆黒の太枠＋内側のクラシカルな金二重罫線）
+      ctx.strokeStyle = '#141213';
+      ctx.lineWidth = 12;
+      ctx.strokeRect(6, 6, W - 12, H - 12);
 
-      // 2. 外枠（アンティークゴールド金属グラデーション）
-      const goldGrad = ctx.createLinearGradient(0, 0, W, H);
-      goldGrad.addColorStop(0, '#f3dc91');
-      goldGrad.addColorStop(0.3, '#b88a28');
-      goldGrad.addColorStop(0.55, '#8c6214');
-      goldGrad.addColorStop(0.8, '#f3dc91');
-      goldGrad.addColorStop(1, '#8c6214');
-      ctx.strokeStyle = goldGrad;
-      ctx.lineWidth = 14;
-      ctx.strokeRect(7, 7, W - 14, H - 14);
-
-      // 内側の細い枠線
-      ctx.strokeStyle = 'rgba(184, 138, 40, 0.55)';
+      ctx.strokeStyle = '#b08d42';
       ctx.lineWidth = 2;
-      ctx.strokeRect(24, 24, W - 48, H - 48);
+      ctx.strokeRect(22, 22, W - 44, H - 44);
 
-      // 3. ヘッダー帯（黒×金）
-      ctx.fillStyle = '#161415';
-      ctx.fillRect(14, 14, W - 28, 112);
-      ctx.fillStyle = goldGrad;
-      ctx.fillRect(14, 124, W - 28, 4);
+      ctx.strokeStyle = 'rgba(176, 141, 66, 0.45)';
+      ctx.lineWidth = 1;
+      ctx.strokeRect(28, 28, W - 56, H - 56);
+
+      // 3. ヘッダー帯（黒×金ライン）
+      ctx.fillStyle = '#141213';
+      ctx.fillRect(12, 12, W - 24, 104);
+      ctx.fillStyle = '#b08d42';
+      ctx.fillRect(12, 114, W - 24, 3);
 
       // ヘッダー左：ブランドアイコン
-      const iconCx = 78;
-      const iconCy = 70;
-      const iconR = 32;
+      const iconCx = 74;
+      const iconCy = 64;
+      const iconR = 30;
       ctx.save();
       ctx.beginPath();
       ctx.arc(iconCx, iconCy, iconR, 0, Math.PI * 2);
@@ -1497,8 +1749,8 @@
       } else {
         ctx.fillStyle = '#840511';
         ctx.fillRect(iconCx - iconR, iconCy - iconR, iconR * 2, iconR * 2);
-        ctx.fillStyle = '#f3dc91';
-        ctx.font = '700 32px "Shippori Mincho", serif';
+        ctx.fillStyle = '#dfc583';
+        ctx.font = '700 30px "Noto Serif JP", serif';
         ctx.textAlign = 'center';
         ctx.textBaseline = 'middle';
         ctx.fillText('変', iconCx, iconCy + 2);
@@ -1507,220 +1759,258 @@
 
       ctx.beginPath();
       ctx.arc(iconCx, iconCy, iconR, 0, Math.PI * 2);
-      ctx.strokeStyle = '#f3dc91';
-      ctx.lineWidth = 3;
+      ctx.strokeStyle = '#dfc583';
+      ctx.lineWidth = 2.5;
       ctx.stroke();
 
       // ヘッダー中央左：タイトルロゴ（画像またはテキスト）
       if (customTitleLogoImg) {
-        const maxH = 62;
-        const maxW = 300;
+        const maxH = 56;
+        const maxW = 280;
         const ratio = Math.min(maxW / customTitleLogoImg.width, maxH / customTitleLogoImg.height);
         const lw = customTitleLogoImg.width * ratio;
         const lh = customTitleLogoImg.height * ratio;
-        ctx.drawImage(customTitleLogoImg, 128, 70 - lh / 2, lw, lh);
-        ctx.fillStyle = '#faf6f0';
-        ctx.font = '700 28px "Shippori Mincho", serif';
+        ctx.drawImage(customTitleLogoImg, 120, 64 - lh / 2, lw, lh);
+        ctx.fillStyle = '#f8f5ef';
+        ctx.font = '700 28px "Noto Serif JP", serif';
         ctx.textAlign = 'left';
         ctx.textBaseline = 'middle';
-        ctx.fillText('診断', 128 + lw + 12, 72);
+        ctx.fillText('診断', 120 + lw + 10, 66);
       } else {
-        ctx.fillStyle = '#f3dc91';
-        ctx.font = '800 34px "Shippori Mincho", serif';
+        ctx.fillStyle = '#f8f5ef';
+        ctx.font = '900 34px "Noto Serif JP", serif';
         ctx.textAlign = 'left';
         ctx.textBaseline = 'middle';
-        ctx.fillText('VRC 変な人診断', 128, 58);
-        ctx.fillStyle = 'rgba(250, 246, 240, 0.72)';
-        ctx.font = '600 15px "Cinzel", serif';
-        ctx.fillText('PRESENTED BY 変な人CAFE', 130, 92);
+        ctx.fillText('VRC 変な人診断', 120, 52);
+        ctx.fillStyle = '#dfc583';
+        ctx.font = '600 13px "Cinzel", serif';
+        ctx.fillText('PRESENTED BY 変な人CAFE', 122, 86);
       }
 
-      // ヘッダー右：タイプコードバッジ
-      roundRect(ctx, W - 265, 42, 220, 56, 28);
-      ctx.fillStyle = '#840511';
-      ctx.fill();
-      ctx.strokeStyle = '#f3dc91';
-      ctx.lineWidth = 2.5;
-      ctx.stroke();
-      ctx.fillStyle = '#f3dc91';
-      ctx.font = '800 30px "Cinzel", serif';
-      ctx.textAlign = 'center';
+      // ヘッダー右：日本語グループ名＆傾向ラベル
+      ctx.textAlign = 'right';
       ctx.textBaseline = 'middle';
-      ctx.fillText(fullCode, W - 155, 72);
+      ctx.fillStyle = '#dfc583';
+      ctx.font = '700 19px "Noto Serif JP", serif';
+      ctx.fillText(groupData.name, W - 46, 52);
+
+      ctx.fillStyle = '#f8f5ef';
+      ctx.font = '600 15px "Noto Serif JP", serif';
+      ctx.fillText(isSecret ? '★ 完全中立の隠しタイプ ★' : `タイプ傾向：${suffixLabel}`, W - 46, 84);
 
       // 4. 中段：アバター写真枠（左）＆ プロフィール（右）
       const avX = 56;
-      const avY = 166;
-      const avSize = 270;
+      const avY = 152;
+      const avSize = 278;
+
+      // アバター枠オフセット影
+      ctx.fillStyle = '#141213';
+      ctx.fillRect(avX + 7, avY + 7, avSize, avSize);
 
       ctx.save();
-      roundRect(ctx, avX, avY, avSize, avSize, 24);
+      ctx.beginPath();
+      ctx.rect(avX, avY, avSize, avSize);
       ctx.clip();
       if (uploadedAvatarImg) {
         drawCoverImage(ctx, uploadedAvatarImg, avX, avY, avSize, avSize);
       } else {
-        const avBg = ctx.createLinearGradient(avX, avY, avX + avSize, avY + avSize);
-        avBg.addColorStop(0, '#840511');
-        avBg.addColorStop(0.6, '#4a040b');
-        avBg.addColorStop(1, '#161415');
-        ctx.fillStyle = avBg;
+        ctx.fillStyle = '#141213';
         ctx.fillRect(avX, avY, avSize, avSize);
 
-        ctx.fillStyle = '#f3dc91';
-        ctx.font = '800 64px "Cinzel", serif';
+        ctx.strokeStyle = '#b08d42';
+        ctx.lineWidth = 1.5;
+        ctx.strokeRect(avX + 12, avY + 12, avSize - 24, avSize - 24);
+
+        ctx.fillStyle = '#840511';
+        ctx.fillRect(avX + 18, avY + 18, avSize - 36, 44);
+        ctx.fillStyle = '#dfc583';
+        ctx.font = '700 18px "Noto Serif JP", serif';
         ctx.textAlign = 'center';
         ctx.textBaseline = 'middle';
-        ctx.fillText(currentResult.code4, avX + avSize / 2, avY + avSize / 2 - 14);
+        ctx.fillText(groupData.shortName, avX + avSize / 2, avY + 40);
 
-        ctx.fillStyle = 'rgba(250, 246, 240, 0.75)';
-        ctx.font = '600 16px "Shippori Mincho", serif';
-        ctx.fillText('AVATAR PHOTO', avX + avSize / 2, avY + avSize / 2 + 46);
+        ctx.fillStyle = '#dfc583';
+        ctx.font = '900 44px "Noto Serif JP", serif';
+        ctx.fillText('変', avX + avSize / 2, avY + avSize / 2 - 4);
+
+        ctx.fillStyle = 'rgba(248, 245, 239, 0.85)';
+        ctx.font = '600 16px "Noto Serif JP", serif';
+        ctx.fillText('下のボタンから', avX + avSize / 2, avY + avSize / 2 + 54);
+        ctx.fillText('アバター写真を合成', avX + avSize / 2, avY + avSize / 2 + 78);
       }
       ctx.restore();
 
-      // アバター枠線
-      roundRect(ctx, avX, avY, avSize, avSize, 24);
-      ctx.strokeStyle = goldGrad;
-      ctx.lineWidth = 5;
-      ctx.stroke();
+      ctx.strokeStyle = '#b08d42';
+      ctx.lineWidth = 3;
+      ctx.strokeRect(avX, avY, avSize, avSize);
 
-      // 右側プロフィール情報
-      const infoX = 362;
+      // 右側プロフィール情報（日本語メイン）
+      const infoX = 368;
       const infoMaxW = W - infoX - 56;
 
-      // VRCネーム
-      ctx.fillStyle = '#8c6214';
-      ctx.font = '700 18px "Shippori Mincho", serif';
+      // VRC NAME ラベル（左）＆ 日本語傾向バッジ（右）
+      ctx.fillStyle = '#856422';
+      ctx.font = '700 13px "Cinzel", serif';
       ctx.textAlign = 'left';
       ctx.textBaseline = 'top';
-      ctx.fillText('VRC NAME', infoX, 168);
+      ctx.fillText('VRC NAME', infoX, 154);
 
-      ctx.fillStyle = '#161415';
-      ctx.font = '800 32px "Shippori Mincho", serif';
-      ctx.fillText(truncateText(ctx, userName, infoMaxW), infoX, 194);
-
-      // コード表示
-      ctx.fillStyle = '#840511';
-      ctx.font = '800 44px "Cinzel", serif';
-      ctx.fillText(fullCode, infoX, 244);
-
-      // 末尾ラベルバッジ（コードの右横）
-      const suffixText = currentResult.isSecret
-        ? '★ SECRET ★'
-        : (suffix === 'P' ? 'パブリック型 (-P)' : 'プラベ型 (-F)');
-      const suffixX = infoX + 260;
-      roundRect(ctx, suffixX, 250, 196, 36, 18);
-      ctx.fillStyle = currentResult.isSecret ? '#840511' : '#161415';
-      ctx.fill();
-      ctx.strokeStyle = currentResult.isSecret ? '#f3dc91' : '#C59B27';
-      ctx.lineWidth = currentResult.isSecret ? 2 : 1.5;
-      ctx.stroke();
-      ctx.fillStyle = '#f3dc91';
-      ctx.font = '700 17px "Shippori Mincho", serif';
+      const badgeW = 196;
+      const badgeX = W - 56 - badgeW;
+      ctx.fillStyle = isSecret ? '#141213' : '#f8f5ef';
+      ctx.fillRect(badgeX, 150, badgeW, 38);
+      ctx.strokeStyle = isSecret ? '#dfc583' : '#840511';
+      ctx.lineWidth = 2;
+      ctx.strokeRect(badgeX, 150, badgeW, 38);
+      ctx.fillStyle = isSecret ? '#dfc583' : '#840511';
+      ctx.font = '700 17px "Noto Serif JP", serif';
       ctx.textAlign = 'center';
       ctx.textBaseline = 'middle';
-      ctx.fillText(suffixText, suffixX + 98, 268);
+      ctx.fillText(isSecret ? '★ SECRET ★' : suffixLabel, badgeX + badgeW / 2, 170);
 
-      // タイプ名
+      // ユーザー名
       ctx.textAlign = 'left';
       ctx.textBaseline = 'top';
-      ctx.fillStyle = '#161415';
-      ctx.font = '800 38px "Shippori Mincho", serif';
-      drawWrappedText(ctx, typeData.name, infoX, 304, infoMaxW, 46, 2);
+      ctx.fillStyle = '#141213';
+      ctx.font = '700 30px "Noto Serif JP", serif';
+      ctx.fillText(truncateText(ctx, userName, infoMaxW - badgeW - 16), infoX, 176);
+
+      // 細い区切り線
+      ctx.fillStyle = 'rgba(20, 18, 19, 0.2)';
+      ctx.fillRect(infoX, 220, infoMaxW, 1.5);
+
+      // ===== 目立つ枠付き・背景色付きプレート（〜系変な人！） =====
+      const plaqueX = infoX;
+      const plaqueY = 230;
+      const plaqueW = infoMaxW;
+      const plaqueH = 138;
+
+      // オフセット影
+      ctx.fillStyle = isSecret ? '#840511' : '#141213';
+      ctx.fillRect(plaqueX + 6, plaqueY + 6, plaqueW, plaqueH);
+
+      // プレート背景色（深紅 / シークレットは漆黒）
+      ctx.fillStyle = isSecret ? '#141213' : '#840511';
+      ctx.fillRect(plaqueX, plaqueY, plaqueW, plaqueH);
+
+      // 外枠（黒 / シークレットは金）
+      ctx.strokeStyle = isSecret ? '#b08d42' : '#141213';
+      ctx.lineWidth = 2.5;
+      ctx.strokeRect(plaqueX, plaqueY, plaqueW, plaqueH);
+
+      // 内側の金色細枠
+      ctx.strokeStyle = '#dfc583';
+      ctx.lineWidth = 1.5;
+      ctx.strokeRect(plaqueX + 7, plaqueY + 7, plaqueW - 14, plaqueH - 14);
+
+      // プレート内にタイプ名（絶対改行せず1行で枠ギリギリまで最大サイズフィット）
+      ctx.fillStyle = isSecret ? '#dfc583' : '#f8f5ef';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      const innerMaxW = plaqueW - 28;
+      const innerMaxH = plaqueH - 24;
+      const singleFontSize = fitSingleLineToBox(ctx, typeData.name, innerMaxW, innerMaxH, 66, 16);
+
+      ctx.font = `900 ${singleFontSize}px "Noto Serif JP", serif`;
+      ctx.fillText(typeData.name, plaqueX + plaqueW / 2, plaqueY + plaqueH / 2 + 2, innerMaxW);
 
       // キャッチコピー
+      ctx.textAlign = 'left';
+      ctx.textBaseline = 'top';
       ctx.fillStyle = '#3b3034';
-      ctx.font = '600 20px "Shippori Mincho", serif';
-      drawWrappedText(ctx, typeData.catchcopy, infoX, 370, infoMaxW, 30, 2);
+      ctx.font = '500 18px "Noto Serif JP", serif';
+      drawWrappedText(ctx, typeData.catchcopy, infoX, 384, infoMaxW, 27, 2);
 
-      // 区切り線
-      ctx.fillStyle = 'rgba(184, 138, 40, 0.45)';
-      ctx.fillRect(56, 464, W - 112, 2);
+      // 区切り線（二重線風）
+      ctx.fillStyle = '#141213';
+      ctx.fillRect(56, 456, W - 112, 2);
+      ctx.fillStyle = '#b08d42';
+      ctx.fillRect(56, 461, W - 112, 1);
 
-      // 5. 下段：5軸バランスゲージ
+      // 5. 下段：5軸バランスゲージ（左優勢＝左から金 / 右優勢＝右から深紅）
       const gX = 68;
       const gW = W - 136;
-      let gy = 492;
-      const barH = 22;
+      let gy = 486;
+      const barH = 20;
 
       AXES.forEach((ax) => {
         const p = percentages[ax.key];
-        const isLeft = p.left >= 50;
+        const isPFNeutralRight = (!isSecret && ax.key === 'PF' && p.left === 50);
+        const isLeft = isPFNeutralRight ? false : (p.left >= 50);
         const barWidth = (gW * (isLeft ? p.left : p.right)) / 100;
 
         // 左ラベル
         ctx.textAlign = 'left';
         ctx.textBaseline = 'alphabetic';
-        ctx.fillStyle = isLeft ? '#9A7214' : 'rgba(43, 36, 39, 0.55)';
-        ctx.font = isLeft ? '800 20px "Shippori Mincho", serif' : '600 18px "Shippori Mincho", serif';
-        ctx.fillText(`${ax.left.label} (${ax.left.code})  ${p.left}%`, gX, gy + 18);
+        ctx.fillStyle = isLeft ? '#856422' : 'rgba(43, 36, 39, 0.55)';
+        ctx.font = isLeft ? '700 19px "Noto Serif JP", serif' : '500 17px "Noto Serif JP", serif';
+        ctx.fillText(`${ax.left.label}  ${p.left}%`, gX, gy + 18);
 
         // 右ラベル
         ctx.textAlign = 'right';
-        ctx.fillStyle = currentResult.isSecret ? '#9A7214' : (!isLeft ? '#840511' : 'rgba(43, 36, 39, 0.55)');
-        ctx.font = (!isLeft || currentResult.isSecret) ? '800 20px "Shippori Mincho", serif' : '600 18px "Shippori Mincho", serif';
-        ctx.fillText(`${p.right}%  ${ax.right.label} (${ax.right.code})`, gX + gW, gy + 18);
+        ctx.fillStyle = isSecret ? '#856422' : (!isLeft ? '#840511' : 'rgba(43, 36, 39, 0.55)');
+        ctx.font = (!isLeft || isSecret) ? '700 19px "Noto Serif JP", serif' : '500 17px "Noto Serif JP", serif';
+        ctx.fillText(`${p.right}%  ${ax.right.label}`, gX + gW, gy + 18);
 
         // バー背景
-        const barY = gy + 28;
-        ctx.save();
-        roundRect(ctx, gX, barY, gW, barH, barH / 2);
-        ctx.fillStyle = '#EDEAE2';
-        ctx.fill();
-        ctx.strokeStyle = 'rgba(184, 138, 40, 0.55)';
-        ctx.lineWidth = 1.5;
-        ctx.stroke();
+        const barY = gy + 26;
+        ctx.fillStyle = '#e7e0d3';
+        ctx.fillRect(gX, barY, gW, barH);
+        ctx.strokeStyle = 'rgba(20, 18, 19, 0.22)';
+        ctx.lineWidth = 1;
+        ctx.strokeRect(gX, barY, gW, barH);
 
-        // バー本体（クリップして丸角内に描画）
-        ctx.clip();
+        // バー本体
         if (isLeft) {
           const leftGrad = ctx.createLinearGradient(gX, barY, gX + barWidth, barY);
-          leftGrad.addColorStop(0, '#C59B27');
-          leftGrad.addColorStop(0.5, '#F3D57B');
-          leftGrad.addColorStop(1, '#B8860B');
+          leftGrad.addColorStop(0, '#a88332');
+          leftGrad.addColorStop(0.55, '#dfc583');
+          leftGrad.addColorStop(1, '#b8923d');
           ctx.fillStyle = leftGrad;
           ctx.fillRect(gX, barY, barWidth, barH);
         } else {
           const rightX = gX + gW - barWidth;
-          const rightGrad = ctx.createLinearGradient(rightX, barY, gX + gW, barY);
-          rightGrad.addColorStop(0, '#B51A2A');
-          rightGrad.addColorStop(1, '#840511');
-          ctx.fillStyle = rightGrad;
+          ctx.fillStyle = '#840511';
           ctx.fillRect(rightX, barY, barWidth, barH);
         }
-        ctx.restore();
 
-        // 中央（50%位置）の細い目盛り線
-        if (currentResult.isSecret) {
-          ctx.fillStyle = '#f3dc91';
+        // 中央（50%位置）の目盛り線
+        if (isSecret) {
+          ctx.fillStyle = '#dfc583';
           ctx.fillRect(gX + gW / 2 - 2, barY, 4, barH);
         } else {
-          ctx.fillStyle = 'rgba(22, 20, 21, 0.35)';
+          ctx.fillStyle = 'rgba(20, 18, 19, 0.4)';
           ctx.fillRect(gX + gW / 2 - 1, barY, 2, barH);
         }
 
         gy += 66;
       });
 
-      // 6. フッタークレジット
-      ctx.textAlign = 'right';
+      // 6. フッター：左隅に小さく英語コード、右隅にクレジット＆ハッシュタグ
+      ctx.textAlign = 'left';
       ctx.textBaseline = 'alphabetic';
-      ctx.fillStyle = '#8c6214';
-      ctx.font = '700 17px "Shippori Mincho", serif';
-      ctx.fillText('Presented by 変な人CAFE  |  #変な人診断  #VRChat', W - 56, H - 38);
+      ctx.fillStyle = 'rgba(133, 100, 34, 0.78)';
+      ctx.font = '700 14px "Cinzel", serif';
+      ctx.fillText(`CODE: ${fullCode}`, 56, H - 36);
+
+      ctx.textAlign = 'right';
+      ctx.fillStyle = '#856422';
+      ctx.font = '700 16px "Noto Serif JP", serif';
+      ctx.fillText('Presented by 変な人CAFE  |  #変な人診断  #変な人カフェ  #VRChat', W - 56, H - 36);
+    }
+
+    // プレート枠（maxW × maxH）内に絶対に改行せず1行で最大サイズフィットさせる関数
+    function fitSingleLineToBox(ctx, text, maxW, maxH, maxFont, minFont) {
+      for (let fs = maxFont; fs >= minFont; fs -= 1) {
+        ctx.font = `900 ${fs}px "Noto Serif JP", serif`;
+        if (ctx.measureText(text).width <= maxW && fs * 1.15 <= maxH) {
+          return fs;
+        }
+      }
+      return minFont;
     }
 
     // Canvas用ヘルパー関数群
-    function roundRect(ctx, x, y, w, h, r) {
-      ctx.beginPath();
-      ctx.moveTo(x + r, y);
-      ctx.arcTo(x + w, y, x + w, y + h, r);
-      ctx.arcTo(x + w, y + h, x, y + h, r);
-      ctx.arcTo(x, y + h, x, y, r);
-      ctx.arcTo(x, y, x + w, y, r);
-      ctx.closePath();
-    }
-
     function drawCoverImage(ctx, img, x, y, w, h) {
       const imgRatio = img.width / img.height;
       const boxRatio = w / h;
@@ -1783,22 +2073,23 @@
       }
     }
 
-    // Xシェア（公開URLがある場合は自動で添付）
+    // Xシェア（日本語タイプ名メイン）
     function shareToX() {
       if (!currentResult) return;
-      const { fullCode, typeData, isSecret } = currentResult;
+      const { suffixLabel, typeData, isSecret } = currentResult;
       const secretPrefix = isSecret ? '【★隠しタイプ発見★】' : '';
       const isWebUrl = /^https?:\/\//.test(window.location.href);
       const urlLine = isWebUrl ? `\n${window.location.href}` : '';
-      const text = `${secretPrefix}${userName}のVRC変な人タイプは【${fullCode}：${typeData.name}】でした！\n「${typeData.catchcopy}」${urlLine}\n\n#変な人診断 #変な人CAFE #VRChat`;
+      const suffixPart = isSecret ? '' : `（${suffixLabel}）`;
+      const text = `${secretPrefix}${userName}のVRC変な人診断結果は【${typeData.name}】${suffixPart}でした！\n「${typeData.catchcopy}」${urlLine}\n\n#変な人診断 #変な人カフェ #VRChat`;
       const url = `https://twitter.com/intent/tweet?text=${encodeURIComponent(text)}`;
       window.open(url, '_blank', 'noopener,noreferrer');
     }
 
-    // 結果テキストをクリップボードへコピー（Discordでのテストプレイ共有用）
+    // 結果テキストをクリップボードへコピー（Discordでの共有用）
     function copyResultText() {
       if (!currentResult) return;
-      const { fullCode, typeData, percentages, isSecret } = currentResult;
+      const { fullCode, suffixLabel, typeData, percentages, isSecret } = currentResult;
       const secretPrefix = isSecret ? '【★隠しタイプ発見★】\n' : '';
       const gaugeLines = AXES.map(ax => {
         const p = percentages[ax.key];
@@ -1807,7 +2098,7 @@
       const isWebUrl = /^https?:\/\//.test(window.location.href);
       const urlLine = isWebUrl ? `\n\n診断はこちら：${window.location.href}` : '';
 
-      const copyStr = `${secretPrefix}【VRC 変な人診断 結果】\n名前：${userName}\nタイプ：${fullCode}（${typeData.name}）\n「${typeData.catchcopy}」\n\n${gaugeLines}${urlLine}`;
+      const copyStr = `${secretPrefix}【VRC 変な人診断 結果】\n名前：${userName}\nタイプ：${typeData.name}（${suffixLabel} / ${fullCode}）\n「${typeData.catchcopy}」\n\n${gaugeLines}${urlLine}`;
 
       const textarea = document.createElement('textarea');
       textarea.value = copyStr;
@@ -1825,17 +2116,7 @@
       }
     }
 
-    // 外部リンク処理
-    function openExternalLink(configKey, label) {
-      const url = SITE_CONFIG[configKey];
-      if (url) {
-        window.open(url, '_blank', 'noopener,noreferrer');
-      } else {
-        showToast(`${label}のURLは SITE_CONFIG.${configKey} に設定できます`);
-      }
-    }
-
-    // 全16タイプ一覧描画
+    // 全16タイプ一覧描画（意味の切れ目で改行：【見た目 × 発信】\n魅せ場づくり系）
     function renderTypesList() {
       const container = document.getElementById('types-list-container');
       if (!container) return;
@@ -1844,23 +2125,30 @@
         const list = Object.values(TYPES).filter(t => t.group === groupKey);
         return `
           <div class="space-y-4">
-            <div class="flex flex-col sm:flex-row sm:items-baseline gap-1 sm:gap-3">
-              <h3 class="text-lg sm:text-xl font-extrabold tracking-wider" style="color: ${groupInfo.accent};">
-                ${groupInfo.name}
+            <div class="border-b-2 border-[#b08d42]/65 pb-2.5">
+              <div class="text-xs sm:text-sm font-bold text-[#856422] tracking-[0.06em] mb-0.5">
+                【${escapeHtml(groupInfo.axisLabel)}】
+              </div>
+              <h3 class="text-xl sm:text-2xl font-black leading-tight" style="color: ${groupInfo.accent};">
+                ${escapeHtml(groupInfo.shortName)}
               </h3>
-              <p class="text-xs sm:text-sm text-[#2b2427]/75">${groupInfo.subtitle}</p>
+              <p class="text-xs sm:text-sm text-[#2b2427]/80 mt-1.5 leading-relaxed">
+                ${escapeHtml(groupInfo.subtitle)}
+              </p>
             </div>
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
               ${list.map(t => `
-                <button onclick="openTypeModal('${t.code}')" class="text-left cafe-card rounded-2xl p-1.5 hover:-translate-y-1 transition-transform">
-                  <div class="inner-gold-frame rounded-xl p-4 h-full flex flex-col justify-between bg-white">
+                <button onclick="openTypeModal('${t.code}')" class="text-left dict-card p-2 hover:-translate-y-0.5 transition-transform">
+                  <div class="dict-inner-frame p-4 h-full flex flex-col justify-between bg-white">
                     <div>
-                      <div class="flex items-center justify-between mb-1">
-                        <span class="font-display text-sm font-extrabold text-[#840511] tracking-widest">${t.code}</span>
-                        <span class="text-[11px] font-bold text-[#8c6214]">詳細を見る →</span>
+                      <div class="flex items-center justify-between mb-1.5">
+                        <span class="text-[11px] font-bold text-[#840511]">詳細を読む →</span>
+                        <span class="font-display text-[10px] font-bold text-[#856422]/70">${t.code}</span>
                       </div>
-                      <div class="text-base sm:text-lg font-extrabold text-[#161415] mb-1.5">${t.name}</div>
-                      <p class="text-xs text-[#2b2427]/80 leading-relaxed">${t.catchcopy}</p>
+                      <div class="text-base sm:text-[17px] font-black text-[#141213] mb-1.5 leading-snug">
+                        ${formatTypeNameHtml(t)}
+                      </div>
+                      <p class="text-xs text-[#2b2427]/85 leading-relaxed">${escapeHtml(t.catchcopy)}</p>
                     </div>
                   </div>
                 </button>
@@ -1871,30 +2159,19 @@
       }).join('');
     }
 
-    // タイプ詳細モーダルを開く
+    // タイプ詳細モーダルを開く（3段落解説＋相性）
     function openTypeModal(code) {
       const t = TYPES[code];
       if (!t) return;
-      document.getElementById('modal-code').textContent = `${t.code}  |  ${GROUPS[t.group].name}`;
-      document.getElementById('modal-name').textContent = t.name;
-      document.getElementById('modal-catch').textContent = t.catchcopy;
+      document.getElementById('modal-group').textContent = GROUPS[t.group].name;
+      document.getElementById('modal-code').textContent = `CODE: ${t.code}`;
+      document.getElementById('modal-name').innerHTML = formatTypeNameHtml(t);
 
-      const items = [
-        { label: '性格・特徴', text: t.personality },
-        { label: 'よくいるワールド・場所', text: t.world },
-        { label: 'コミュニケーションでの立ち位置', text: t.position },
-        { label: 'アバター・改変の方向性', text: t.avatar },
-        { label: 'RP（ロールプレイ）の傾向', text: t.rp },
-        { label: 'フレンドを作るきっかけ', text: t.friend },
-      ];
+      document.getElementById('modal-body').innerHTML = t.paragraphs
+        .map(p => `<p>${escapeHtml(p)}</p>`)
+        .join('');
 
-      document.getElementById('modal-body').innerHTML = items.map(item => `
-        <div class="bg-[#faf6f0] border border-[#b88a28]/45 rounded-xl p-3.5">
-          <div class="text-xs font-extrabold text-[#840511] mb-1">${item.label}</div>
-          <p class="text-xs sm:text-sm text-[#161415] leading-relaxed">${item.text}</p>
-        </div>
-      `).join('');
-
+      document.getElementById('modal-compatible').textContent = t.compatible;
       document.getElementById('type-modal').classList.remove('hidden');
     }
 
